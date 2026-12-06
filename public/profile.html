@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Digital Notice Board | MGMCEN</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <p>MGM College of Engineering, Nanded</p>
+        <div class="top-bar-right">
+            <span id="top-user-status" class="top-badge">Student &amp; Faculty Portal</span>
+            <p>Academic Year 2026-27</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="college-info">
+            <div class="logo-box">
+                <img src="/images/mgm-logo.jpg" alt="MGM College Logo" width="54" height="54">
+            </div>
+            <div class="college-text">
+                <h1>MGM College of Engineering, Nanded</h1>
+                <p>Student &amp; Faculty Activity Profile</p>
+            </div>
+        </div>
+        <div class="header-title">
+            <p>DIGITAL</p>
+            <p>NOTICE BOARD</p>
+        </div>
+    </header>
+
+    <nav class="navclass">
+        <div class="nav-inner">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/notices.html">Notices</a></li>
+                <li><a href="/events.html">Events</a></li>
+                <li><a href="/departments.html">Departments</a></li>
+                <li><a href="/examinations.html">Examinations</a></li>
+                <li><a href="/placements.html">Placements</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-auth" id="nav-auth-controls"></div>
+        </div>
+    </nav>
+
+    <div class="page-banner">
+        <div class="page-banner-inner">
+            <h2 id="profile-banner-name">My Campus Profile</h2>
+            <p id="profile-banner-sub">Manage your branch details, saved notices, event tickets, and placement applications.</p>
+        </div>
+    </div>
+
+    <main class="container" id="profile-main">
+        <div class="grid-2">
+            <div class="card">
+                <h3 style="color:var(--dark-purple);margin-bottom:14px;">Account &amp; Branch Details</h3>
+                <div id="profile-alert" class="alert"></div>
+                <form id="profile-form">
+                    <div class="form-group">
+                        <label for="prof-name">Full Name</label>
+                        <input type="text" id="prof-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prof-email">Email (read-only)</label>
+                        <input type="email" id="prof-email" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="prof-prn">PRN / ID (read-only)</label>
+                        <input type="text" id="prof-prn" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="prof-phone">Mobile Number</label>
+                        <input type="tel" id="prof-phone" pattern="[0-9]{10}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prof-branch">Branch</label>
+                        <select id="prof-branch" name="branch">
+                            <option value="CSE">Computer Science &amp; Engineering (CSE)</option>
+                            <option value="CS_AIML">Computer Science &amp; AIML</option>
+                            <option value="IT">Information Technology (IT)</option>
+                            <option value="ENTC">Electronics &amp; Telecommunication (ENTC)</option>
+                            <option value="MECH">Mechanical Engineering</option>
+                            <option value="CIVIL">Civil Engineering</option>
+                            <option value="ADMIN">Administration</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="prof-year">Academic Year</label>
+                        <select id="prof-year" name="academic_year">
+                            <option value="FY">First Year (FY)</option>
+                            <option value="SY">Second Year (SY)</option>
+                            <option value="TY">Third Year (TY)</option>
+                            <option value="FINAL">Final Year (B.Tech)</option>
+                            <option value="FACULTY">Faculty / Staff</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Update Profile</button>
+                </form>
+
+                <hr style="border:none;border-top:1px solid var(--border);margin:24px 0;">
+                <h3 style="color:var(--dark-purple);margin-bottom:12px;">Change Password</h3>
+                <div id="pw-alert" class="alert"></div>
+                <form id="password-form">
+                    <div class="form-group">
+                        <label for="cur-pw">Current Password *</label>
+                        <input type="password" id="cur-pw" required placeholder="Enter current password">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-pw">New Password (min 6 chars) *</label>
+                        <input type="password" id="new-pw" minlength="6" required placeholder="Enter new password">
+                    </div>
+                    <button type="submit" class="btn btn-outline">Update Password</button>
+                </form>
+            </div>
+
+            <div style="display:grid;gap:20px;align-content:start;">
+                <div class="card">
+                    <h3 style="color:var(--dark-purple);margin-bottom:12px;">My Event Registration Passes</h3>
+                    <div id="my-tickets-list"><p style="color:var(--gray);font-size:13.5px;">Loading...</p></div>
+                </div>
+
+                <div class="card">
+                    <h3 style="color:var(--dark-purple);margin-bottom:12px;">Bookmarked Notices</h3>
+                    <div id="my-bookmarks-list"><p style="color:var(--gray);font-size:13.5px;">Loading...</p></div>
+                </div>
+
+                <div class="card">
+                    <h3 style="color:var(--dark-purple);margin-bottom:12px;">My Placement Applications</h3>
+                    <div id="my-placements-list"><p style="color:var(--gray);font-size:13.5px;">Loading...</p></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Digital Notice Board</h3>
+                <p>MGM College of Engineering, Nanded Portal.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="/">Home</a>
+                <a href="/notices.html">Notices</a>
+                <a href="/events.html">Events</a>
+                <a href="/examinations.html">Examinations</a>
+            </div>
+            <div>
+                <h3>Portals</h3>
+                <a href="/placements.html">Placements</a>
+                <a href="/departments.html">Departments</a>
+                <a href="/register.html">Register</a>
+                <a href="/login.html">Login</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>MGM College of Engineering, Nanded</p>
+                <p>Department of Computer Science and Engineering</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 MGM College of Engineering, Nanded</p>
+            <p>Digital Notice Board</p>
+        </div>
+    </footer>
+
+    <script src="/js/common.js"></script>
+    <script>
+      async function loadProfile() {
+        const data = await initAuthNav();
+        if (!data || !data.authenticated) {
+          window.location.href = '/login.html';
+          return;
+        }
+        const u = data.user;
+        document.getElementById('profile-banner-name').textContent = `Welcome, ${u.full_name}`;
+        document.getElementById('profile-banner-sub').textContent =
+          `${u.role.toUpperCase()} • ${formatBranch(u.branch)} • PRN/ID: ${u.prn_number || 'N/A'}`;
+
+        document.getElementById('prof-name').value = u.full_name || '';
+        document.getElementById('prof-email').value = u.email || '';
+        document.getElementById('prof-prn').value = u.prn_number || 'N/A';
+        document.getElementById('prof-phone').value = u.phone || '';
+        document.getElementById('prof-branch').value = u.branch || 'CSE';
+        document.getElementById('prof-year').value = u.academic_year || 'SY';
+
+        const ticketsEl = document.getElementById('my-tickets-list');
+        if (data.eventRegistrations?.length) {
+          ticketsEl.innerHTML = data.eventRegistrations
+            .map((t) => `
+              <div class="ticket-pass" style="margin-top:0;margin-bottom:10px;padding:12px;">
+                <strong style="color:var(--dark-purple);">${escapeHtml(t.event_title)}</strong><br>
+                <span style="font-size:13px;">Pass: <b style="color:var(--purple);">${escapeHtml(t.ticket_code)}</b></span><br>
+                <span style="font-size:12px;color:var(--gray);">${splitDateParts(t.event_date).full} • ${escapeHtml(t.venue)}</span>
+              </div>
+            `)
+            .join('');
+        } else {
+          ticketsEl.innerHTML = '<p style="color:var(--gray);font-size:13px;">No event registrations yet. <a href="/events.html" style="color:var(--purple);font-weight:700;">Browse Events</a></p>';
+        }
+
+        const bmEl = document.getElementById('my-bookmarks-list');
+        if (data.bookmarks?.length) {
+          bmEl.innerHTML = data.bookmarks
+            .map((b) => `
+              <div style="padding:10px 0;border-bottom:1px solid var(--border);">
+                <a href="/notices.html?id=${b.id}" style="color:var(--dark-purple);font-weight:600;">${escapeHtml(b.title)}</a>
+                <div style="font-size:12px;color:var(--gray);">${escapeHtml(b.category)} • ${splitDateParts(b.notice_date).full}</div>
+              </div>
+            `)
+            .join('');
+        } else {
+          bmEl.innerHTML = '<p style="color:var(--gray);font-size:13px;">No bookmarked notices yet.</p>';
+        }
+
+        const plEl = document.getElementById('my-placements-list');
+        if (data.placementApplications?.length) {
+          plEl.innerHTML = data.placementApplications
+            .map((a) => `
+              <div style="padding:10px 0;border-bottom:1px solid var(--border);">
+                <strong style="color:var(--dark-purple);">${escapeHtml(a.company_name)}</strong>
+                <div style="font-size:12.5px;color:var(--gray);">${escapeHtml(a.role_title)} • CGPA: ${a.cgpa}</div>
+              </div>
+            `)
+            .join('');
+        } else {
+          plEl.innerHTML = '<p style="color:var(--gray);font-size:13px;">No placement applications submitted yet.</p>';
+        }
+      }
+
+      document.getElementById('profile-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearAlert('profile-alert');
+        try {
+          const res = await apiFetch('/api/auth/profile', {
+            method: 'PUT',
+            body: {
+              full_name: document.getElementById('prof-name').value.trim(),
+              phone: document.getElementById('prof-phone').value.trim(),
+              branch: document.getElementById('prof-branch').value,
+              academic_year: document.getElementById('prof-year').value,
+            },
+          });
+          showAlert('profile-alert', res.message, 'success');
+          showToast(res.message);
+          loadProfile();
+        } catch (err) {
+          showAlert('profile-alert', err.message, 'error');
+        }
+      });
+
+      document.getElementById('password-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearAlert('pw-alert');
+        try {
+          const res = await apiFetch('/api/auth/password', {
+            method: 'PUT',
+            body: {
+              current_password: document.getElementById('cur-pw').value,
+              new_password: document.getElementById('new-pw').value,
+            },
+          });
+          showAlert('pw-alert', res.message, 'success');
+          showToast(res.message);
+          e.target.reset();
+        } catch (err) {
+          showAlert('pw-alert', err.message, 'error');
+        }
+      });
+
+      document.addEventListener('DOMContentLoaded', loadProfile);
+    </script>
+</body>
+</html>

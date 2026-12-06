@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notices - Digital Notice Board | MGMCEN</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <p>MGM College of Engineering, Nanded</p>
+        <div class="top-bar-right">
+            <span id="top-user-status" class="top-badge">Student &amp; Faculty Portal</span>
+            <p>Academic Year 2026-27</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="college-info">
+            <div class="logo-box">
+                <img src="/images/mgm-logo.jpg" alt="MGM College Logo" width="54" height="54">
+            </div>
+            <div class="college-text">
+                <h1>MGM College of Engineering, Nanded</h1>
+                <p>Official Notice &amp; Circular Archive</p>
+            </div>
+        </div>
+        <div class="header-title">
+            <p>DIGITAL</p>
+            <p>NOTICE BOARD</p>
+        </div>
+    </header>
+
+    <nav class="navclass">
+        <div class="nav-inner">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/notices.html" class="active">Notices</a></li>
+                <li><a href="/events.html">Events</a></li>
+                <li><a href="/departments.html">Departments</a></li>
+                <li><a href="/examinations.html">Examinations</a></li>
+                <li><a href="/placements.html">Placements</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-auth" id="nav-auth-controls"></div>
+        </div>
+    </nav>
+
+    <div class="page-banner">
+        <div class="page-banner-inner">
+            <h2>All College Notices &amp; Circulars</h2>
+            <p>Filter announcements by keyword, category, engineering branch, or academic year.</p>
+        </div>
+    </div>
+
+    <main class="container">
+        <form class="filter-bar" id="notice-filter-form">
+            <div class="form-group" style="margin:0;">
+                <label for="search-input">Search Notices</label>
+                <input type="text" id="search-input" placeholder="Search title, subject, keyword...">
+            </div>
+
+            <div class="form-group" style="margin:0;">
+                <label for="filter-category">Category</label>
+                <select id="filter-category">
+                    <option value="ALL">All Categories</option>
+                    <option value="Academic">Academic</option>
+                    <option value="Examination">Examination</option>
+                    <option value="Events">Events</option>
+                    <option value="Placements">Placements</option>
+                    <option value="General">General</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+                <label for="filter-branch">Select Branch</label>
+                <select id="filter-branch" name="branch">
+                    <option value="ALL">All Branches</option>
+                    <option value="CSE">Computer Science &amp; Engineering (CSE)</option>
+                    <option value="CS_AIML">Computer Science &amp; AIML</option>
+                    <option value="IT">Information Technology (IT)</option>
+                    <option value="ENTC">Electronics &amp; Telecom (ENTC)</option>
+                    <option value="MECH">Mechanical Engineering</option>
+                    <option value="CIVIL">Civil Engineering</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+                <label for="filter-year">Academic Year</label>
+                <select id="filter-year">
+                    <option value="ALL">All Years</option>
+                    <option value="FY">First Year (FY)</option>
+                    <option value="SY">Second Year (SY)</option>
+                    <option value="TY">Third Year (TY)</option>
+                    <option value="FINAL">Final Year</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn">Apply Filter</button>
+        </form>
+
+        <div id="notices-count-bar" style="margin-bottom:14px;color:var(--gray);font-size:14px;"></div>
+
+        <div class="notice-list" id="all-notices-list">
+            <div class="empty-state">Loading notices...</div>
+        </div>
+    </main>
+
+    <!-- Notice Detail Modal -->
+    <div class="modal-backdrop" id="notice-modal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" id="close-notice-modal">&times;</button>
+            <div class="badge-row" id="modal-badges" style="margin-bottom:10px;"></div>
+            <h2 id="modal-title" style="color:var(--dark-purple);margin-bottom:8px;"></h2>
+            <p id="modal-meta" style="font-size:13px;color:var(--gray);margin-bottom:16px;"></p>
+            <hr style="border:none;border-top:1px solid var(--border);margin-bottom:16px;">
+            <div id="modal-body" style="white-space:pre-line;line-height:1.7;color:var(--text);"></div>
+            <div id="modal-attachment" style="margin-top:16px;"></div>
+            <div class="buttons" style="margin-top:22px;">
+                <button type="button" class="btn" id="bookmark-modal-btn">Save / Bookmark Notice</button>
+                <button type="button" class="btn btn-outline" onclick="window.print()">Print Circular</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Digital Notice Board</h3>
+                <p>MGM College of Engineering, Nanded official digital communication platform.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="/">Home</a>
+                <a href="/notices.html">Notices</a>
+                <a href="/events.html">Events</a>
+                <a href="/examinations.html">Examinations</a>
+            </div>
+            <div>
+                <h3>Portals</h3>
+                <a href="/placements.html">Placements</a>
+                <a href="/departments.html">Departments</a>
+                <a href="/register.html">Register</a>
+                <a href="/login.html">Login</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>MGM College of Engineering, Nanded</p>
+                <p>Department of Computer Science and Engineering</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 MGM College of Engineering, Nanded</p>
+            <p>Digital Notice Board</p>
+        </div>
+    </footer>
+
+    <script src="/js/common.js"></script>
+    <script>
+      let activeNoticeId = null;
+
+      function syncUrlFilters() {
+        const q = new URLSearchParams(window.location.search);
+        if (q.get('category')) document.getElementById('filter-category').value = q.get('category');
+        if (q.get('branch')) document.getElementById('filter-branch').value = q.get('branch');
+        if (q.get('year')) document.getElementById('filter-year').value = q.get('year');
+        if (q.get('id')) openNoticeDetail(q.get('id'));
+      }
+
+      async function fetchFilteredNotices() {
+        const listEl = document.getElementById('all-notices-list');
+        const params = new URLSearchParams({
+          search: document.getElementById('search-input').value.trim(),
+          category: document.getElementById('filter-category').value,
+          branch: document.getElementById('filter-branch').value,
+          target_year: document.getElementById('filter-year').value,
+        });
+
+        try {
+          const { notices } = await apiFetch(`/api/notices?${params.toString()}`);
+          document.getElementById('notices-count-bar').textContent = `Showing ${notices.length} notice(s)`;
+
+          if (!notices.length) {
+            listEl.innerHTML = '<div class="empty-state">No notices match your current filters.</div>';
+            return;
+          }
+
+          listEl.innerHTML = notices
+            .map((n) => {
+              const dp = splitDateParts(n.notice_date);
+              return `
+                <div class="notice-card ${n.priority === 'urgent' ? 'urgent' : ''} ${n.is_pinned ? 'pinned' : ''}"
+                     onclick="openNoticeDetail(${n.id})">
+                  <div class="date">
+                    <strong>${dp.day}</strong>
+                    <span>${dp.month}</span>
+                  </div>
+                  <div class="notice-content">
+                    <h3>${escapeHtml(n.title)}</h3>
+                    <p>${escapeHtml(n.summary)}</p>
+                    <div class="badge-row">
+                      <span class="badge">${escapeHtml(n.category)}</span>
+                      <span class="badge">${escapeHtml(formatBranch(n.branch))}</span>
+                      <span class="badge">${escapeHtml(formatYear(n.target_year))}</span>
+                      ${n.priority === 'urgent' ? '<span class="badge badge-urgent">URGENT</span>' : ''}
+                      ${n.is_pinned ? '<span class="badge badge-dark">PINNED</span>' : ''}
+                      <span style="font-size:12px;color:var(--gray);margin-left:auto;">Views: ${n.views || 0}</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+        } catch (err) {
+          listEl.innerHTML = `<div class="empty-state">Error: ${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      async function openNoticeDetail(id) {
+        try {
+          const { notice } = await apiFetch(`/api/notices/${id}`);
+          activeNoticeId = notice.id;
+          document.getElementById('modal-title').textContent = notice.title;
+          document.getElementById('modal-meta').textContent =
+            `Published on ${splitDateParts(notice.notice_date).full} • By ${notice.posted_by_name} • ${notice.views} views`;
+          document.getElementById('modal-body').textContent = notice.content;
+          document.getElementById('modal-badges').innerHTML = `
+            <span class="badge">${escapeHtml(notice.category)}</span>
+            <span class="badge">${escapeHtml(formatBranch(notice.branch))}</span>
+            <span class="badge">${escapeHtml(formatYear(notice.target_year))}</span>
+            ${notice.priority === 'urgent' ? '<span class="badge badge-urgent">URGENT</span>' : ''}
+          `;
+          const attEl = document.getElementById('modal-attachment');
+          attEl.innerHTML = notice.attachment_url
+            ? `<a href="${escapeHtml(notice.attachment_url)}" target="_blank" class="btn btn-sm btn-outline">Download Attachment (${escapeHtml(notice.attachment_name || 'Circular')})</a>`
+            : '';
+          document.getElementById('notice-modal').classList.add('open');
+        } catch (err) {
+          showToast(err.message);
+        }
+      }
+
+      document.getElementById('close-notice-modal').addEventListener('click', () => {
+        document.getElementById('notice-modal').classList.remove('open');
+      });
+
+      document.getElementById('notice-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'notice-modal') e.target.classList.remove('open');
+      });
+
+      document.getElementById('bookmark-modal-btn').addEventListener('click', async () => {
+        if (!activeNoticeId) return;
+        try {
+          const res = await apiFetch(`/api/notices/${activeNoticeId}/bookmark`, { method: 'POST' });
+          showToast(res.bookmarked ? 'Notice bookmarked in your profile!' : 'Removed from bookmarks.');
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      document.getElementById('notice-filter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        fetchFilteredNotices();
+      });
+
+      ['filter-category', 'filter-branch', 'filter-year'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', fetchFilteredNotices);
+      });
+
+      document.addEventListener('DOMContentLoaded', () => {
+        syncUrlFilters();
+        fetchFilteredNotices();
+      });
+    </script>
+</body>
+</html>

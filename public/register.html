@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Digital Notice Board | MGMCEN</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <p>MGM College of Engineering, Nanded</p>
+        <div class="top-bar-right">
+            <span id="top-user-status" class="top-badge">Student &amp; Faculty Portal</span>
+            <p>Academic Year 2026-27</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="college-info">
+            <div class="logo-box">
+                <img src="/images/mgm-logo.jpg" alt="MGM College Logo" width="54" height="54">
+            </div>
+            <div class="college-text">
+                <h1>MGM College of Engineering, Nanded</h1>
+                <p>Student &amp; Faculty Portal Registration</p>
+            </div>
+        </div>
+        <div class="header-title">
+            <p>DIGITAL</p>
+            <p>NOTICE BOARD</p>
+        </div>
+    </header>
+
+    <nav class="navclass">
+        <div class="nav-inner">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/notices.html">Notices</a></li>
+                <li><a href="/events.html">Events</a></li>
+                <li><a href="/departments.html">Departments</a></li>
+                <li><a href="/examinations.html">Examinations</a></li>
+                <li><a href="/placements.html">Placements</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-auth" id="nav-auth-controls"></div>
+        </div>
+    </nav>
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <h2>Create MGMCEN Portal Account</h2>
+            <p class="auth-subtitle">Register as a student or faculty member to bookmark notices, apply for placement drives, and manage registrations.</p>
+
+            <div id="register-alert" class="alert"></div>
+
+            <form id="register-form">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label for="role">Account Type *</label>
+                        <select id="role" name="role" required>
+                            <option value="student">Student</option>
+                            <option value="faculty">Faculty / Department Coordinator</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="full_name">Full Name *</label>
+                        <input type="text" id="full_name" name="full_name" required placeholder="e.g. Aarav Kulkarni">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prn_number" id="prn-label">PRN / Roll Number *</label>
+                        <input type="text" id="prn_number" name="prn_number" required placeholder="e.g. 2025BCS042">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Mobile Number (10 digits) *</label>
+                        <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="9876543210">
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="name@mgmcen.ac.in">
+                    </div>
+
+                    <!-- Branch selection with option tags -->
+                    <div class="form-group">
+                        <label for="branch">Select Branch *</label>
+                        <select id="branch" name="branch" required>
+                            <option value="">-- Select Your Branch --</option>
+                            <option value="CSE">Computer Science &amp; Engineering (CSE)</option>
+                            <option value="CS_AIML">Computer Science &amp; AIML</option>
+                            <option value="IT">Information Technology (IT)</option>
+                            <option value="ENTC">Electronics &amp; Telecommunication (ENTC)</option>
+                            <option value="MECH">Mechanical Engineering</option>
+                            <option value="CIVIL">Civil Engineering</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="year-group">
+                        <label for="academic_year">Academic Year *</label>
+                        <select id="academic_year" name="academic_year" required>
+                            <option value="">-- Select Year --</option>
+                            <option value="FY">First Year (FY)</option>
+                            <option value="SY" selected>Second Year (SY)</option>
+                            <option value="TY">Third Year (TY)</option>
+                            <option value="FINAL">Final Year (B.Tech)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="division-group">
+                        <label for="division">Division / Batch</label>
+                        <select id="division" name="division">
+                            <option value="A">Division A</option>
+                            <option value="B">Division B</option>
+                            <option value="C">Division C</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full" id="faculty-code-group" style="display:none;">
+                        <label for="faculty_code">Faculty Invite Code (Optional for instant approval)</label>
+                        <input type="text" id="faculty_code" name="faculty_code" placeholder="Enter MGMCEN-FAC-2026 or leave blank for Admin approval">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password (min 6 chars) *</label>
+                        <input type="password" id="password" name="password" required minlength="6" placeholder="Create password">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm Password *</label>
+                        <input type="password" id="confirm_password" name="confirm_password" required minlength="6" placeholder="Repeat password">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" style="width:100%;margin-top:8px;">Complete Registration →</button>
+            </form>
+
+            <p style="text-align:center;margin-top:18px;font-size:14px;color:var(--gray);">
+                Already registered? <a href="/login.html" style="color:var(--purple);font-weight:700;">Login here</a>
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Digital Notice Board</h3>
+                <p>MGM College of Engineering, Nanded Portal.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="/">Home</a>
+                <a href="/notices.html">Notices</a>
+                <a href="/events.html">Events</a>
+                <a href="/examinations.html">Examinations</a>
+            </div>
+            <div>
+                <h3>Portals</h3>
+                <a href="/placements.html">Placements</a>
+                <a href="/departments.html">Departments</a>
+                <a href="/register.html">Register</a>
+                <a href="/login.html">Login</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>MGM College of Engineering, Nanded</p>
+                <p>Department of Computer Science and Engineering</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 MGM College of Engineering, Nanded</p>
+            <p>Digital Notice Board</p>
+        </div>
+    </footer>
+
+    <script src="/js/common.js"></script>
+    <script>
+      const roleSelect = document.getElementById('role');
+      roleSelect.addEventListener('change', () => {
+        const isFaculty = roleSelect.value === 'faculty';
+        document.getElementById('faculty-code-group').style.display = isFaculty ? 'flex' : 'none';
+        document.getElementById('year-group').style.display = isFaculty ? 'none' : 'flex';
+        document.getElementById('division-group').style.display = isFaculty ? 'none' : 'flex';
+        document.getElementById('prn-label').textContent = isFaculty ? 'Faculty Employee ID' : 'PRN / Roll Number *';
+        document.getElementById('prn_number').required = !isFaculty;
+      });
+
+      document.getElementById('register-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearAlert('register-alert');
+
+        const pw = document.getElementById('password').value;
+        const cpw = document.getElementById('confirm_password').value;
+        if (pw !== cpw) {
+          showAlert('register-alert', 'Passwords do not match.', 'error');
+          return;
+        }
+
+        try {
+          const res = await apiFetch('/api/auth/register', {
+            method: 'POST',
+            body: {
+              role: document.getElementById('role').value,
+              full_name: document.getElementById('full_name').value.trim(),
+              prn_number: document.getElementById('prn_number').value.trim(),
+              phone: document.getElementById('phone').value.trim(),
+              email: document.getElementById('email').value.trim(),
+              branch: document.getElementById('branch').value,
+              academic_year: document.getElementById('academic_year').value,
+              division: document.getElementById('division').value,
+              faculty_code: document.getElementById('faculty_code').value.trim(),
+              password: pw,
+            },
+          });
+
+          showAlert('register-alert', res.message, 'success');
+          showToast(res.message);
+          setTimeout(() => {
+            if (res.user.role === 'faculty' && res.user.is_approved) {
+              window.location.href = '/admin.html';
+            } else {
+              window.location.href = '/profile.html';
+            }
+          }, 1100);
+        } catch (err) {
+          showAlert('register-alert', err.message, 'error');
+        }
+      });
+    </script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examinations - Digital Notice Board | MGMCEN</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <p>MGM College of Engineering, Nanded</p>
+        <div class="top-bar-right">
+            <span id="top-user-status" class="top-badge">Student &amp; Faculty Portal</span>
+            <p>Academic Year 2026-27</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="college-info">
+            <div class="logo-box">
+                <img src="/images/mgm-logo.jpg" alt="MGM College Logo" width="54" height="54">
+            </div>
+            <div class="college-text">
+                <h1>MGM College of Engineering, Nanded</h1>
+                <p>Examination Cell &amp; Timetable Schedule</p>
+            </div>
+        </div>
+        <div class="header-title">
+            <p>DIGITAL</p>
+            <p>NOTICE BOARD</p>
+        </div>
+    </header>
+
+    <nav class="navclass">
+        <div class="nav-inner">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/notices.html">Notices</a></li>
+                <li><a href="/events.html">Events</a></li>
+                <li><a href="/departments.html">Departments</a></li>
+                <li><a href="/examinations.html" class="active">Examinations</a></li>
+                <li><a href="/placements.html">Placements</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-auth" id="nav-auth-controls"></div>
+        </div>
+    </nav>
+
+    <div class="page-banner">
+        <div class="page-banner-inner">
+            <h2>Examination Timetables &amp; Seating Rooms</h2>
+            <p>View CA-I, CA-II, and End-Semester examination schedules filtered by branch and year.</p>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="filter-bar" style="grid-template-columns:1fr 1fr auto auto;">
+            <div class="form-group" style="margin:0;">
+                <label for="exam-branch">Select Branch</label>
+                <select id="exam-branch" name="branch">
+                    <option value="ALL">All Branches</option>
+                    <option value="CSE">Computer Science &amp; Engineering (CSE)</option>
+                    <option value="CS_AIML">Computer Science &amp; AIML</option>
+                    <option value="IT">Information Technology (IT)</option>
+                    <option value="ENTC">Electronics &amp; Telecom (ENTC)</option>
+                    <option value="MECH">Mechanical Engineering</option>
+                    <option value="CIVIL">Civil Engineering</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+                <label for="exam-year">Select Academic Year</label>
+                <select id="exam-year" name="academic_year">
+                    <option value="ALL">All Years</option>
+                    <option value="FY">First Year (FY)</option>
+                    <option value="SY">Second Year (SY)</option>
+                    <option value="TY">Third Year (TY)</option>
+                    <option value="FINAL">Final Year (B.Tech)</option>
+                </select>
+            </div>
+            <button type="button" class="btn" id="filter-exam-btn">Filter Schedule</button>
+            <button type="button" class="btn btn-outline" onclick="window.print()">Print Timetable</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Exam</th>
+                        <th>Code &amp; Subject</th>
+                        <th>Branch &amp; Year</th>
+                        <th>Room</th>
+                        <th>Instructions</th>
+                    </tr>
+                </thead>
+                <tbody id="exam-table-body">
+                    <tr><td colspan="7" style="text-align:center;">Loading examination schedule...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Digital Notice Board</h3>
+                <p>MGM College of Engineering, Nanded Examination Cell Portal.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="/">Home</a>
+                <a href="/notices.html">Notices</a>
+                <a href="/events.html">Events</a>
+                <a href="/examinations.html">Examinations</a>
+            </div>
+            <div>
+                <h3>Portals</h3>
+                <a href="/placements.html">Placements</a>
+                <a href="/departments.html">Departments</a>
+                <a href="/register.html">Register</a>
+                <a href="/login.html">Login</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>MGM College of Engineering, Nanded</p>
+                <p>Department of Computer Science and Engineering</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 MGM College of Engineering, Nanded</p>
+            <p>Digital Notice Board</p>
+        </div>
+    </footer>
+
+    <script src="/js/common.js"></script>
+    <script>
+      async function loadExams() {
+        const tbody = document.getElementById('exam-table-body');
+        const params = new URLSearchParams({
+          branch: document.getElementById('exam-branch').value,
+          academic_year: document.getElementById('exam-year').value,
+        });
+        try {
+          const { exams } = await apiFetch(`/api/exams?${params.toString()}`);
+          if (!exams.length) {
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--gray);">No examination schedules found for this filter.</td></tr>';
+            return;
+          }
+          tbody.innerHTML = exams
+            .map((ex) => `
+              <tr>
+                <td><strong>${splitDateParts(ex.exam_date).full}</strong></td>
+                <td>${escapeHtml(ex.exam_time)}</td>
+                <td>${escapeHtml(ex.exam_name)}</td>
+                <td><strong>${escapeHtml(ex.subject_code)}</strong><br>${escapeHtml(ex.subject_name)}</td>
+                <td><span class="badge">${escapeHtml(ex.branch)}</span> ${escapeHtml(ex.academic_year)} (${escapeHtml(ex.semester)})</td>
+                <td><strong>${escapeHtml(ex.room_no)}</strong></td>
+                <td style="font-size:12.5px;color:var(--gray);">${escapeHtml(ex.instructions || '-')}</td>
+              </tr>
+            `)
+            .join('');
+        } catch (err) {
+          tbody.innerHTML = `<tr><td colspan="7" style="color:var(--danger);">Error: ${escapeHtml(err.message)}</td></tr>`;
+        }
+      }
+
+      document.getElementById('filter-exam-btn').addEventListener('click', loadExams);
+      document.getElementById('exam-branch').addEventListener('change', loadExams);
+      document.getElementById('exam-year').addEventListener('change', loadExams);
+      document.addEventListener('DOMContentLoaded', loadExams);
+    </script>
+</body>
+</html>

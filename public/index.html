@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Notice Board - MGMCEN</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <p>MGM College of Engineering, Nanded</p>
+        <div class="top-bar-right">
+            <span id="top-user-status" class="top-badge">Student &amp; Faculty Portal</span>
+            <p>Academic Year 2026-27</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="college-info">
+            <div class="logo-box">
+                <img src="/images/mgm-logo.jpg" alt="MGM College Logo" width="54" height="54">
+            </div>
+            <div class="college-text">
+                <h1>MGM College of Engineering, Nanded</h1>
+                <p>Department of Computer Science and Engineering</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-title">
+                <p>DIGITAL</p>
+                <p>NOTICE BOARD</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navclass">
+        <div class="nav-inner">
+            <ul>
+                <li><a href="/" class="active">Home</a></li>
+                <li><a href="/notices.html">Notices</a></li>
+                <li><a href="/events.html">Events</a></li>
+                <li><a href="/departments.html">Departments</a></li>
+                <li><a href="/examinations.html">Examinations</a></li>
+                <li><a href="/placements.html">Placements</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-auth" id="nav-auth-controls">
+                <a href="/login.html" class="nav-btn">Login</a>
+                <a href="/register.html" class="nav-btn nav-btn-primary">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="ticker-bar">
+        <span class="ticker-label">URGENT</span>
+        <div class="ticker-text" id="urgent-ticker-text">Loading latest campus updates...</div>
+    </div>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <p class="small-heading">WELCOME TO</p>
+                <h2>Digital Notice Board</h2>
+                <p>
+                    An official campus platform for MGMCEN students and faculty to check
+                    college notices, examination schedules, events, placement drives, and
+                    online event registrations in real time.
+                </p>
+                <div class="buttons">
+                    <a href="/notices.html" class="btn">View Latest Notices</a>
+                    <a href="/events.html" class="btn btn-outline">Explore &amp; Register Events</a>
+                    <a href="/register.html" class="btn btn-outline">Student Registration</a>
+                </div>
+            </div>
+
+            <div class="important-box" id="hero-important-box">
+                <p>IMPORTANT</p>
+                <h3 id="pinned-title">Stay Updated</h3>
+                <p id="pinned-summary">
+                    Check the notice board regularly for important academic and college updates.
+                </p>
+                <hr>
+                <p id="last-updated-text">Last Updated: Loading...</p>
+                <div style="margin-top:12px;">
+                    <a href="/notices.html" class="btn btn-sm" id="pinned-read-btn">Read Circular →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="notices-section">
+            <div class="section-heading">
+                <p>STAY INFORMED</p>
+                <h2>Latest Notices</h2>
+                <span>Important announcements and updates from the college</span>
+            </div>
+
+            <div class="notice-area">
+                <div class="notice-list" id="home-notice-list">
+                    <div class="empty-state">Loading latest notices...</div>
+                </div>
+
+                <div class="categories">
+                    <h2>Categories</h2>
+                    <ul>
+                        <li>
+                            <a href="/notices.html?category=Academic">
+                                <span>Academic Notices</span>
+                                <b id="cat-academic">0 ›</b>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/notices.html?category=Examination">
+                                <span>Examination</span>
+                                <b id="cat-examination">0 ›</b>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/notices.html?category=Events">
+                                <span>Events &amp; Activities</span>
+                                <b id="cat-events">0 ›</b>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/notices.html?category=Placements">
+                                <span>Placements</span>
+                                <b id="cat-placements">0 ›</b>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/notices.html?category=General">
+                                <span>General Notices</span>
+                                <b id="cat-general">0 ›</b>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="total-notices">
+                        <p>Total Active Notices</p>
+                        <strong id="total-notices-count">0</strong>
+                    </div>
+
+                    <div style="margin-top:16px;">
+                        <label for="quick-branch-filter" style="display:block;font-size:12px;font-weight:700;color:var(--dark-purple);margin-bottom:6px;">
+                            Filter Notices by Branch
+                        </label>
+                        <select id="quick-branch-filter" name="branch">
+                            <option value="ALL">All Branches</option>
+                            <option value="CSE">Computer Science &amp; Engineering (CSE)</option>
+                            <option value="CS_AIML">Computer Science &amp; AIML</option>
+                            <option value="IT">Information Technology (IT)</option>
+                            <option value="ENTC">Electronics &amp; Telecom (ENTC)</option>
+                            <option value="MECH">Mechanical Engineering</option>
+                            <option value="CIVIL">Civil Engineering</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-section">
+            <div class="section-heading">
+                <p>QUICK ACCESS</p>
+                <h2>Quick Links</h2>
+                <span>Find important campus portals easily</span>
+            </div>
+
+            <div class="quick-links">
+                <div class="quick-card">
+                    <div class="icon">📢</div>
+                    <h3>All Notices</h3>
+                    <p>Search and filter all academic, department, and general circulars.</p>
+                    <a href="/notices.html">View Notices →</a>
+                </div>
+
+                <div class="quick-card">
+                    <div class="icon">🎉</div>
+                    <h3>Events &amp; Passes</h3>
+                    <p>Register online for hackathons, workshops, and fests with instant pass.</p>
+                    <a href="/events.html">Register Now →</a>
+                </div>
+
+                <div class="quick-card">
+                    <div class="icon">📝</div>
+                    <h3>Examinations</h3>
+                    <p>Check branch-wise CA &amp; semester exam timetables and room numbers.</p>
+                    <a href="/examinations.html">View Timetable →</a>
+                </div>
+
+                <div class="quick-card">
+                    <div class="icon">💼</div>
+                    <h3>Placements</h3>
+                    <p>Explore campus placement drives, eligibility, and apply online.</p>
+                    <a href="/placements.html">View Placements →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="department-section">
+            <div class="section-heading">
+                <p>ACADEMIC</p>
+                <h2>Departments</h2>
+                <span>Click any department to view branch-specific notices</span>
+            </div>
+
+            <div class="departments">
+                <a href="/notices.html?branch=CSE" class="dept-card">
+                    <strong>01</strong>
+                    <div>
+                        <h3>Computer Science &amp; Engineering</h3>
+                        <p>CSE Department • Software, Web &amp; Systems</p>
+                    </div>
+                </a>
+
+                <a href="/notices.html?branch=CS_AIML" class="dept-card">
+                    <strong>02</strong>
+                    <div>
+                        <h3>Computer Science &amp; AIML</h3>
+                        <p>CS &amp; AIML Department • AI, Data Science &amp; ML</p>
+                    </div>
+                </a>
+
+                <a href="/notices.html?branch=IT" class="dept-card">
+                    <strong>03</strong>
+                    <div>
+                        <h3>Information Technology</h3>
+                        <p>IT Department • Cloud, Security &amp; Networking</p>
+                    </div>
+                </a>
+
+                <a href="/notices.html?branch=ENTC" class="dept-card">
+                    <strong>04</strong>
+                    <div>
+                        <h3>Electronics &amp; Telecommunication</h3>
+                        <p>ENTC Department • VLSI, IoT &amp; Embedded</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Digital Notice Board</h3>
+                <p>
+                    A full-stack campus portal built for MGM College of Engineering, Nanded
+                    to streamline academic circulars, student registrations, examinations, and placements.
+                </p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="/">Home</a>
+                <a href="/notices.html">Notices</a>
+                <a href="/events.html">Events</a>
+                <a href="/examinations.html">Examinations</a>
+            </div>
+            <div>
+                <h3>Portals</h3>
+                <a href="/placements.html">Placements</a>
+                <a href="/departments.html">Departments</a>
+                <a href="/register.html">Student Register</a>
+                <a href="/login.html">Portal Login</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>MGM College of Engineering, Nanded</p>
+                <p>Airport Road, Nanded, Maharashtra 431605</p>
+                <p>Department of Computer Science and Engineering</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 MGM College of Engineering, Nanded</p>
+            <p>Digital Notice Board • WAD B.Tech Project</p>
+        </div>
+    </footer>
+
+    <script src="/js/common.js"></script>
+    <script>
+      async function loadHomeNotices(branch = 'ALL') {
+        const listEl = document.getElementById('home-notice-list');
+        try {
+          const params = new URLSearchParams({ limit: '5' });
+          if (branch && branch !== 'ALL') params.set('branch', branch);
+          const { notices, stats } = await apiFetch(`/api/notices?${params.toString()}`);
+
+          // Update counts
+          if (stats && stats.counts) {
+            document.getElementById('cat-academic').textContent = `${stats.counts.Academic} ›`;
+            document.getElementById('cat-examination').textContent = `${stats.counts.Examination} ›`;
+            document.getElementById('cat-events').textContent = `${stats.counts.Events} ›`;
+            document.getElementById('cat-placements').textContent = `${stats.counts.Placements} ›`;
+            document.getElementById('cat-general').textContent = `${stats.counts.General} ›`;
+            document.getElementById('total-notices-count').textContent = stats.counts.total;
+            const dateInfo = splitDateParts(stats.latestDate);
+            document.getElementById('last-updated-text').textContent = `Last Updated: ${dateInfo.full}`;
+          }
+
+          if (notices.length) {
+            const top = notices[0];
+            document.getElementById('pinned-title').textContent = top.title;
+            document.getElementById('pinned-summary').textContent = top.summary;
+            document.getElementById('pinned-read-btn').href = `/notices.html?id=${top.id}`;
+
+            listEl.innerHTML = notices
+              .map((n) => {
+                const dp = splitDateParts(n.notice_date);
+                return `
+                  <div class="notice-card ${n.priority === 'urgent' ? 'urgent' : ''} ${n.is_pinned ? 'pinned' : ''}"
+                       onclick="window.location.href='/notices.html?id=${n.id}'">
+                    <div class="date">
+                      <strong>${dp.day}</strong>
+                      <span>${dp.month}</span>
+                    </div>
+                    <div class="notice-content">
+                      <h3>${escapeHtml(n.title)}</h3>
+                      <p>${escapeHtml(n.summary)}</p>
+                      <div class="badge-row">
+                        <span class="badge">${escapeHtml(n.category)}</span>
+                        <span class="badge">${escapeHtml(formatBranch(n.branch))}</span>
+                        ${n.priority === 'urgent' ? '<span class="badge badge-urgent">URGENT</span>' : ''}
+                        ${n.is_pinned ? '<span class="badge badge-dark">PINNED</span>' : ''}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('');
+          } else {
+            listEl.innerHTML = '<div class="empty-state">No notices found for this branch yet.</div>';
+          }
+        } catch (err) {
+          listEl.innerHTML = `<div class="empty-state">Could not load notices: ${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      document.getElementById('quick-branch-filter').addEventListener('change', (e) => {
+        loadHomeNotices(e.target.value);
+      });
+
+      document.addEventListener('DOMContentLoaded', () => loadHomeNotices('ALL'));
+    </script>
+</body>
+</html>

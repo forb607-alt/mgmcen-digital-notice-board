@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placements - Digital Notice Board | MGMCEN</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <p>MGM College of Engineering, Nanded</p>
+        <div class="top-bar-right">
+            <span id="top-user-status" class="top-badge">Student &amp; Faculty Portal</span>
+            <p>Academic Year 2026-27</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="college-info">
+            <div class="logo-box">
+                <img src="/images/mgm-logo.jpg" alt="MGM College Logo" width="54" height="54">
+            </div>
+            <div class="college-text">
+                <h1>MGM College of Engineering, Nanded</h1>
+                <p>Training &amp; Placement Cell (T&amp;P)</p>
+            </div>
+        </div>
+        <div class="header-title">
+            <p>DIGITAL</p>
+            <p>NOTICE BOARD</p>
+        </div>
+    </header>
+
+    <nav class="navclass">
+        <div class="nav-inner">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/notices.html">Notices</a></li>
+                <li><a href="/events.html">Events</a></li>
+                <li><a href="/departments.html">Departments</a></li>
+                <li><a href="/examinations.html">Examinations</a></li>
+                <li><a href="/placements.html" class="active">Placements</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-auth" id="nav-auth-controls"></div>
+        </div>
+    </nav>
+
+    <div class="page-banner">
+        <div class="page-banner-inner">
+            <h2>Campus Placement Drives &amp; Internships</h2>
+            <p>Check eligibility criteria, packages, and submit applications directly through your student account.</p>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="grid-2" id="placements-grid">
+            <div class="empty-state">Loading placement drives...</div>
+        </div>
+    </main>
+
+    <!-- Placement Apply Modal -->
+    <div class="modal-backdrop" id="placement-modal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" id="close-place-modal">&times;</button>
+            <h2 id="place-modal-title" style="color:var(--dark-purple);margin-bottom:4px;">Apply for Placement Drive</h2>
+            <p id="place-modal-meta" style="font-size:13px;color:var(--gray);margin-bottom:16px;"></p>
+
+            <div id="place-alert" class="alert"></div>
+
+            <form id="place-apply-form">
+                <input type="hidden" id="place-id">
+                <div class="form-group">
+                    <label for="place-branch">Confirm Your Branch *</label>
+                    <select id="place-branch" name="branch" required>
+                        <option value="">-- Select Branch --</option>
+                        <option value="CSE">Computer Science &amp; Engineering (CSE)</option>
+                        <option value="CS_AIML">Computer Science &amp; AIML</option>
+                        <option value="IT">Information Technology (IT)</option>
+                        <option value="ENTC">Electronics &amp; Telecommunication (ENTC)</option>
+                        <option value="MECH">Mechanical Engineering</option>
+                        <option value="CIVIL">Civil Engineering</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="place-cgpa">Current CGPA (out of 10) *</label>
+                    <input type="number" id="place-cgpa" step="0.01" min="0" max="10" required placeholder="e.g. 8.25">
+                </div>
+                <div class="form-group">
+                    <label for="place-skills">Key Technical Skills *</label>
+                    <input type="text" id="place-skills" required placeholder="e.g. JavaScript, Node.js, MySQL, Java">
+                </div>
+                <button type="submit" class="btn" style="width:100%;">Submit Drive Application</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Digital Notice Board</h3>
+                <p>MGM College of Engineering, Nanded Training &amp; Placement Cell.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="/">Home</a>
+                <a href="/notices.html">Notices</a>
+                <a href="/events.html">Events</a>
+                <a href="/examinations.html">Examinations</a>
+            </div>
+            <div>
+                <h3>Portals</h3>
+                <a href="/placements.html">Placements</a>
+                <a href="/departments.html">Departments</a>
+                <a href="/register.html">Register</a>
+                <a href="/login.html">Login</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>MGM College of Engineering, Nanded</p>
+                <p>Department of Computer Science and Engineering</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 MGM College of Engineering, Nanded</p>
+            <p>Digital Notice Board</p>
+        </div>
+    </footer>
+
+    <script src="/js/common.js"></script>
+    <script>
+      let drives = [];
+
+      async function loadPlacements() {
+        const grid = document.getElementById('placements-grid');
+        try {
+          const { placements } = await apiFetch('/api/placements');
+          drives = placements;
+          if (!placements.length) {
+            grid.innerHTML = '<div class="empty-state">No active placement drives right now.</div>';
+            return;
+          }
+          grid.innerHTML = placements
+            .map((p) => `
+              <div class="card">
+                <div class="badge-row" style="margin-bottom:10px;">
+                  <span class="badge badge-dark">${escapeHtml(p.package_lpa)}</span>
+                  <span class="badge">${escapeHtml(p.location)}</span>
+                  <span class="badge badge-success" style="margin-left:auto;">${p.applicant_count} Applied</span>
+                </div>
+                <h3 style="color:var(--dark-purple);font-size:20px;margin-bottom:4px;">${escapeHtml(p.company_name)}</h3>
+                <p style="color:var(--purple);font-weight:600;font-size:14px;margin-bottom:10px;">${escapeHtml(p.role_title)}</p>
+                <p style="color:var(--gray);font-size:13.5px;margin-bottom:14px;">${escapeHtml(p.description)}</p>
+                <div style="font-size:13px;background:var(--soft-white);padding:12px;border-radius:8px;margin-bottom:14px;display:grid;gap:4px;">
+                  <div><strong>Eligible Branches:</strong> ${escapeHtml(p.eligible_branches)}</div>
+                  <div><strong>Minimum CGPA:</strong> ${escapeHtml(p.min_cgpa)}</div>
+                  <div><strong>Drive Date:</strong> ${splitDateParts(p.drive_date).full} (Apply by: ${splitDateParts(p.deadline_date).full})</div>
+                </div>
+                <button type="button" class="btn" onclick="openApplyModal(${p.id})">Apply for Drive →</button>
+              </div>
+            `)
+            .join('');
+        } catch (err) {
+          grid.innerHTML = `<div class="empty-state">Error: ${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      function openApplyModal(id) {
+        if (!window.currentUser) {
+          showToast('Please log in with your student account to apply.');
+          setTimeout(() => (window.location.href = '/login.html'), 900);
+          return;
+        }
+        const drive = drives.find((d) => Number(d.id) === Number(id));
+        if (!drive) return;
+        clearAlert('place-alert');
+        document.getElementById('place-id').value = drive.id;
+        document.getElementById('place-modal-title').textContent = `Apply: ${drive.company_name}`;
+        document.getElementById('place-modal-meta').textContent = `${drive.role_title} • Min CGPA: ${drive.min_cgpa}`;
+        if (window.currentUser.branch && window.currentUser.branch !== 'ADMIN') {
+          document.getElementById('place-branch').value = window.currentUser.branch;
+        }
+        document.getElementById('placement-modal').classList.add('open');
+      }
+
+      document.getElementById('place-apply-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearAlert('place-alert');
+        const id = document.getElementById('place-id').value;
+        try {
+          const res = await apiFetch(`/api/placements/${id}/apply`, {
+            method: 'POST',
+            body: {
+              branch: document.getElementById('place-branch').value,
+              cgpa: document.getElementById('place-cgpa').value,
+              skills: document.getElementById('place-skills').value.trim(),
+            },
+          });
+          showAlert('place-alert', res.message, 'success');
+          showToast(res.message);
+          loadPlacements();
+          setTimeout(() => document.getElementById('placement-modal').classList.remove('open'), 1200);
+        } catch (err) {
+          showAlert('place-alert', err.message, 'error');
+        }
+      });
+
+      document.getElementById('close-place-modal').addEventListener('click', () => {
+        document.getElementById('placement-modal').classList.remove('open');
+      });
+
+      document.addEventListener('DOMContentLoaded', loadPlacements);
+    </script>
+</body>
+</html>

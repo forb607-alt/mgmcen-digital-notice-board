@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty &amp; Admin Dashboard - MGMCEN</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <p>MGM College of Engineering, Nanded</p>
+        <div class="top-bar-right">
+            <span id="top-user-status" class="top-badge">Staff Portal</span>
+            <p>Academic Year 2026-27</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="college-info">
+            <div class="logo-box">
+                <img src="/images/mgm-logo.jpg" alt="MGM College Logo" width="54" height="54">
+            </div>
+            <div class="college-text">
+                <h1>MGM College of Engineering, Nanded</h1>
+                <p>Faculty &amp; Administrator Control Center</p>
+            </div>
+        </div>
+        <div class="header-title">
+            <p>DIGITAL</p>
+            <p>NOTICE BOARD</p>
+        </div>
+    </header>
+
+    <nav class="navclass">
+        <div class="nav-inner">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/notices.html">Notices</a></li>
+                <li><a href="/events.html">Events</a></li>
+                <li><a href="/departments.html">Departments</a></li>
+                <li><a href="/examinations.html">Examinations</a></li>
+                <li><a href="/placements.html">Placements</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-auth" id="nav-auth-controls"></div>
+        </div>
+    </nav>
+
+    <div class="page-banner">
+        <div class="page-banner-inner">
+            <h2>Admin &amp; Faculty Dashboard</h2>
+            <p id="admin-sub">Publish circulars, manage events, exam schedules, placement drives, and student registrations.</p>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <p>Published Notices</p>
+                <strong id="st-notices">0</strong>
+            </div>
+            <div class="stat-card">
+                <p>Active Events / Passes</p>
+                <strong id="st-events">0</strong>
+            </div>
+            <div class="stat-card">
+                <p>Registered Students</p>
+                <strong id="st-students">0</strong>
+            </div>
+            <div class="stat-card">
+                <p>Open Inquiries / Storage</p>
+                <strong id="st-inquiries">0</strong>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="tab-notices">Notices</button>
+            <button type="button" class="tab-btn" data-tab="tab-events">Events &amp; Registrations</button>
+            <button type="button" class="tab-btn" data-tab="tab-exams">Exam Timetable</button>
+            <button type="button" class="tab-btn" data-tab="tab-placements">Placements</button>
+            <button type="button" class="tab-btn" data-tab="tab-users">Users &amp; Approvals</button>
+            <button type="button" class="tab-btn" data-tab="tab-inquiries">Inquiries</button>
+        </div>
+
+        <!-- TAB: NOTICES -->
+        <section id="tab-notices" class="tab-panel">
+            <div class="grid-2" style="grid-template-columns:1fr 1.3fr;align-items:start;">
+                <div class="card">
+                    <h3 style="color:var(--dark-purple);margin-bottom:14px;">Publish New Notice</h3>
+                    <div id="notice-pub-alert" class="alert"></div>
+                    <form id="publish-notice-form">
+                        <div class="form-group">
+                            <label for="n-title">Notice Title *</label>
+                            <input type="text" id="n-title" required placeholder="e.g. SY WAD Practical Exam Schedule">
+                        </div>
+                        <div class="form-group">
+                            <label for="n-summary">Short Summary *</label>
+                            <input type="text" id="n-summary" required placeholder="Brief 1-line summary shown on cards">
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="n-category">Category *</label>
+                                <select id="n-category" required>
+                                    <option value="Academic">Academic</option>
+                                    <option value="Examination">Examination</option>
+                                    <option value="Events">Events</option>
+                                    <option value="Placements">Placements</option>
+                                    <option value="General">General</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="n-branch">Target Branch *</label>
+                                <select id="n-branch" name="branch" required>
+                                    <option value="ALL">All Branches</option>
+                                    <option value="CSE">CSE</option>
+                                    <option value="CS_AIML">CS &amp; AIML</option>
+                                    <option value="IT">IT</option>
+                                    <option value="ENTC">ENTC</option>
+                                    <option value="MECH">Mechanical</option>
+                                    <option value="CIVIL">Civil</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="n-year">Target Year</label>
+                                <select id="n-year">
+                                    <option value="ALL">All Years</option>
+                                    <option value="FY">FY</option>
+                                    <option value="SY">SY</option>
+                                    <option value="TY">TY</option>
+                                    <option value="FINAL">Final Year</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="n-priority">Priority</label>
+                                <select id="n-priority">
+                                    <option value="normal">Normal</option>
+                                    <option value="urgent">Urgent</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="n-content">Full Circular Description *</label>
+                            <textarea id="n-content" rows="4" required placeholder="Enter full details, venue, timings, instructions..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="n-attachment">Attachment (PDF / Image, optional)</label>
+                            <input type="file" id="n-attachment" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.txt">
+                        </div>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:14px;cursor:pointer;">
+                            <input type="checkbox" id="n-pinned" style="width:auto;"> Pin this notice to the top
+                        </label>
+                        <button type="submit" class="btn" style="width:100%;">Publish Notice →</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 style="color:var(--dark-purple);margin-bottom:14px;">Manage Published Notices</h3>
+                    <div id="admin-notices-list" style="display:grid;gap:10px;">Loading...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: EVENTS -->
+        <section id="tab-events" class="tab-panel" style="display:none;">
+            <div class="grid-2" style="grid-template-columns:1fr 1.3fr;align-items:start;">
+                <div class="card">
+                    <h3 style="color:var(--dark-purple);margin-bottom:14px;">Create New Campus Event</h3>
+                    <div id="event-pub-alert" class="alert"></div>
+                    <form id="create-event-form">
+                        <div class="form-group">
+                            <label for="ev-title">Event Title *</label>
+                            <input type="text" id="ev-title" required placeholder="e.g. WebTech Expo 2026">
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="ev-cat">Category</label>
+                                <select id="ev-cat">
+                                    <option value="Technical">Technical</option>
+                                    <option value="Workshop">Workshop</option>
+                                    <option value="Cultural">Cultural</option>
+                                    <option value="Seminar">Seminar</option>
+                                    <option value="Sports">Sports</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="ev-branch">Branch</label>
+                                <select id="ev-branch">
+                                    <option value="ALL">All Branches</option>
+                                    <option value="CSE">CSE</option>
+                                    <option value="CS_AIML">CS &amp; AIML</option>
+                                    <option value="IT">IT</option>
+                                    <option value="ENTC">ENTC</option>
+                                    <option value="MECH">Mechanical</option>
+                                    <option value="CIVIL">Civil</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="ev-date">Event Date *</label>
+                                <input type="date" id="ev-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ev-deadline">Reg. Deadline *</label>
+                                <input type="date" id="ev-deadline" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ev-time">Timings *</label>
+                                <input type="text" id="ev-time" required placeholder="10:00 AM - 04:00 PM">
+                            </div>
+                            <div class="form-group">
+                                <label for="ev-seats">Max Seats *</label>
+                                <input type="number" id="ev-seats" required value="100" min="5">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="ev-venue">Venue *</label>
+                            <input type="text" id="ev-venue" required placeholder="MGMCEN Auditorium">
+                        </div>
+                        <div class="form-group">
+                            <label for="ev-org">Organizer *</label>
+                            <input type="text" id="ev-org" required placeholder="Department of CSE">
+                        </div>
+                        <div class="form-group">
+                            <label for="ev-desc">Description *</label>
+                            <textarea id="ev-desc" rows="3" required></textarea>
+                        </div>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:14px;">
+                            <input type="checkbox" id="ev-team" style="width:auto;"> Allow team registrations
+                        </label>
+                        <button type="submit" class="btn" style="width:100%;">Create Event</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 style="color:var(--dark-purple);margin-bottom:14px;">Events &amp; Participant Lists</h3>
+                    <div id="admin-events-list" style="display:grid;gap:12px;">Loading...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: EXAMS -->
+        <section id="tab-exams" class="tab-panel" style="display:none;">
+            <div class="grid-2" style="grid-template-columns:1fr 1.4fr;align-items:start;">
+                <div class="card">
+                    <h3 style="color:var(--dark-purple);margin-bottom:14px;">Add Exam Timetable Entry</h3>
+                    <div id="exam-pub-alert" class="alert"></div>
+                    <form id="create-exam-form">
+                        <div class="form-group">
+                            <label for="ex-name">Exam Name *</label>
+                            <input type="text" id="ex-name" required value="CA-I Internal Assessment">
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="ex-code">Subject Code *</label>
+                                <input type="text" id="ex-code" required placeholder="BTCOC301">
+                            </div>
+                            <div class="form-group">
+                                <label for="ex-sem">Semester *</label>
+                                <input type="text" id="ex-sem" required value="Sem III">
+                            </div>
+                            <div class="form-group">
+                                <label for="ex-branch">Branch *</label>
+                                <select id="ex-branch" required>
+                                    <option value="CSE">CSE</option>
+                                    <option value="CS_AIML">CS &amp; AIML</option>
+                                    <option value="IT">IT</option>
+                                    <option value="ENTC">ENTC</option>
+                                    <option value="MECH">Mechanical</option>
+                                    <option value="CIVIL">Civil</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="ex-year">Year *</label>
+                                <select id="ex-year" required>
+                                    <option value="FY">FY</option>
+                                    <option value="SY" selected>SY</option>
+                                    <option value="TY">TY</option>
+                                    <option value="FINAL">FINAL</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="ex-subject">Subject Name *</label>
+                            <input type="text" id="ex-subject" required placeholder="Web Application Development">
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="ex-date">Exam Date *</label>
+                                <input type="date" id="ex-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ex-time">Exam Time *</label>
+                                <input type="text" id="ex-time" required value="10:00 AM - 11:30 AM">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="ex-room">Room No *</label>
+                            <input type="text" id="ex-room" required placeholder="CR-104">
+                        </div>
+                        <div class="form-group">
+                            <label for="ex-inst">Instructions</label>
+                            <input type="text" id="ex-inst" placeholder="Carry college ID card">
+                        </div>
+                        <button type="submit" class="btn" style="width:100%;">Add Exam Schedule</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 style="color:var(--dark-purple);margin-bottom:14px;">Scheduled Examinations</h3>
+                    <div id="admin-exams-list" style="display:grid;gap:10px;">Loading...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: PLACEMENTS -->
+        <section id="tab-placements" class="tab-panel" style="display:none;">
+            <div class="grid-2" style="grid-template-columns:1fr 1.3fr;align-items:start;">
+                <div class="card">
+                    <h3 style="color:var(--dark-purple);margin-bottom:14px;">Add Placement Drive</h3>
+                    <div id="place-pub-alert" class="alert"></div>
+                    <form id="create-place-form">
+                        <div class="form-group">
+                            <label for="pl-company">Company Name *</label>
+                            <input type="text" id="pl-company" required placeholder="e.g. Capgemini">
+                        </div>
+                        <div class="form-group">
+                            <label for="pl-role">Role Title *</label>
+                            <input type="text" id="pl-role" required placeholder="Software Analyst">
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="pl-pkg">Package (LPA) *</label>
+                                <input type="text" id="pl-pkg" required placeholder="4.25 - 7.5 LPA">
+                            </div>
+                            <div class="form-group">
+                                <label for="pl-cgpa">Min CGPA *</label>
+                                <input type="number" step="0.1" id="pl-cgpa" required value="6.5">
+                            </div>
+                            <div class="form-group">
+                                <label for="pl-date">Drive Date *</label>
+                                <input type="date" id="pl-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="pl-deadline">Deadline *</label>
+                                <input type="date" id="pl-deadline" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="pl-branches">Eligible Branches *</label>
+                            <input type="text" id="pl-branches" required value="CSE, CS_AIML, IT, ENTC">
+                        </div>
+                        <div class="form-group">
+                            <label for="pl-loc">Job Location *</label>
+                            <input type="text" id="pl-loc" required placeholder="Pune / Bengaluru">
+                        </div>
+                        <div class="form-group">
+                            <label for="pl-desc">Drive Description *</label>
+                            <textarea id="pl-desc" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width:100%;">Publish Placement Drive</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 style="color:var(--dark-purple);margin-bottom:14px;">Active Placement Drives</h3>
+                    <div id="admin-places-list" style="display:grid;gap:10px;">Loading...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: USERS -->
+        <section id="tab-users" class="tab-panel" style="display:none;">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>PRN / ID</th>
+                            <th>Email</th>
+                            <th>Branch &amp; Year</th>
+                            <th>Role</th>
+                            <th>Status / Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-users-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TAB: INQUIRIES -->
+        <section id="tab-inquiries" class="tab-panel" style="display:none;">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>From</th>
+                            <th>Branch</th>
+                            <th>Subject &amp; Message</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-inquiries-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Edit Notice Modal -->
+    <div class="modal-backdrop" id="edit-notice-modal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="document.getElementById('edit-notice-modal').classList.remove('open')">&times;</button>
+            <h2 style="color:var(--dark-purple);margin-bottom:14px;">Edit Published Notice</h2>
+            <form id="edit-notice-form">
+                <input type="hidden" id="edit-n-id">
+                <div class="form-group">
+                    <label for="edit-n-title">Title *</label>
+                    <input type="text" id="edit-n-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-n-summary">Summary *</label>
+                    <input type="text" id="edit-n-summary" required>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="edit-n-category">Category</label>
+                        <select id="edit-n-category">
+                            <option value="Academic">Academic</option>
+                            <option value="Examination">Examination</option>
+                            <option value="Events">Events</option>
+                            <option value="Placements">Placements</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-n-branch">Branch</label>
+                        <select id="edit-n-branch">
+                            <option value="ALL">All Branches</option>
+                            <option value="CSE">CSE</option>
+                            <option value="CS_AIML">CS &amp; AIML</option>
+                            <option value="IT">IT</option>
+                            <option value="ENTC">ENTC</option>
+                            <option value="MECH">Mechanical</option>
+                            <option value="CIVIL">Civil</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-n-year">Target Year</label>
+                        <select id="edit-n-year">
+                            <option value="ALL">All Years</option>
+                            <option value="FY">FY</option>
+                            <option value="SY">SY</option>
+                            <option value="TY">TY</option>
+                            <option value="FINAL">Final Year</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-n-priority">Priority</label>
+                        <select id="edit-n-priority">
+                            <option value="normal">Normal</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-n-content">Full Content *</label>
+                    <textarea id="edit-n-content" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width:100%;">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Roster / Applicants Viewer Modal -->
+    <div class="modal-backdrop" id="roster-modal">
+        <div class="modal-box" style="max-width:780px;">
+            <button type="button" class="modal-close" onclick="document.getElementById('roster-modal').classList.remove('open')">&times;</button>
+            <h2 id="roster-title" style="color:var(--dark-purple);margin-bottom:14px;">Registered List</h2>
+            <div class="table-wrap" id="roster-body">Loading...</div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Digital Notice Board</h3>
+                <p>MGMCEN Faculty &amp; Administrator Management Console.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="/">Home</a>
+                <a href="/notices.html">Notices</a>
+                <a href="/events.html">Events</a>
+                <a href="/examinations.html">Examinations</a>
+            </div>
+            <div>
+                <h3>Portals</h3>
+                <a href="/placements.html">Placements</a>
+                <a href="/departments.html">Departments</a>
+                <a href="/profile.html">My Profile</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>MGM College of Engineering, Nanded</p>
+                <p>Department of Computer Science and Engineering</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 MGM College of Engineering, Nanded</p>
+            <p>Digital Notice Board</p>
+        </div>
+    </footer>
+
+    <script src="/js/common.js"></script>
+    <script>
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach((p) => (p.style.display = 'none'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.tab).style.display = 'block';
+        });
+      });
+
+      async function loadAdminAll() {
+        const auth = await initAuthNav();
+        if (!auth || !auth.authenticated || !['admin', 'faculty'].includes(auth.user.role) || !auth.user.is_approved) {
+          showToast('Faculty or Admin access required.');
+          setTimeout(() => (window.location.href = '/login.html'), 900);
+          return;
+        }
+
+        const [overview, noticesRes, eventsRes, examsRes, placesRes] = await Promise.all([
+          apiFetch('/api/admin/overview'),
+          apiFetch('/api/notices'),
+          apiFetch('/api/events'),
+          apiFetch('/api/exams'),
+          apiFetch('/api/placements'),
+        ]);
+
+        const s = overview.summary;
+        document.getElementById('st-notices').textContent = s.totalNotices;
+        document.getElementById('st-events').textContent = `${s.totalEvents} / ${s.totalEventRegistrations}`;
+        document.getElementById('st-students').textContent = s.totalStudents;
+        document.getElementById('st-inquiries').textContent = `${s.unreadMessages} (${s.storageMode.toUpperCase()})`;
+
+        window.__adminNotices = noticesRes.notices;
+
+        // Notices list
+        document.getElementById('admin-notices-list').innerHTML = noticesRes.notices
+          .map((n) => `
+            <div style="border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:center;">
+              <div>
+                <strong style="color:var(--dark-purple);">${escapeHtml(n.title)}</strong>
+                <div style="font-size:12px;color:var(--gray);">${escapeHtml(n.category)} • ${escapeHtml(n.branch)} • ${n.notice_date}</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-outline" onclick="openEditNotice(${n.id})">Edit</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="togglePin(${n.id}, ${n.is_pinned ? 0 : 1})">${n.is_pinned ? 'Unpin' : 'Pin'}</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="delNotice(${n.id})">Delete</button>
+              </div>
+            </div>
+          `)
+          .join('');
+
+        // Events list
+        document.getElementById('admin-events-list').innerHTML = eventsRes.events
+          .map((ev) => `
+            <div style="border:1px solid var(--border);border-radius:8px;padding:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div>
+                  <strong style="color:var(--dark-purple);">${escapeHtml(ev.title)}</strong>
+                  <div style="font-size:12px;color:var(--gray);">${ev.event_date} • ${ev.registered_count}/${ev.max_seats} registered</div>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm" onclick="viewEventRegs(${ev.id}, '${escapeHtml(ev.title).replace(/'/g, "\\'")}')">View List</button>
+                  <a href="/api/events/${ev.id}/registrations?format=csv" class="btn btn-sm btn-outline">Export CSV</a>
+                  <button type="button" class="btn btn-sm btn-danger" onclick="delEvent(${ev.id})">Delete</button>
+                </div>
+              </div>
+            </div>
+          `)
+          .join('');
+
+        // Exams list
+        document.getElementById('admin-exams-list').innerHTML = examsRes.exams
+          .map((ex) => `
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <strong>${escapeHtml(ex.subject_code)}: ${escapeHtml(ex.subject_name)}</strong>
+                <div style="font-size:12px;color:var(--gray);">${ex.branch} (${ex.academic_year}) • ${ex.exam_date} • ${ex.room_no}</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-danger" onclick="delExam(${ex.id})">Remove</button>
+            </div>
+          `)
+          .join('');
+
+        // Placements list
+        document.getElementById('admin-places-list').innerHTML = placesRes.placements
+          .map((p) => `
+            <div style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <strong>${escapeHtml(p.company_name)}</strong> — ${escapeHtml(p.package_lpa)}
+                <div style="font-size:12px;color:var(--gray);">Drive: ${p.drive_date} • Applicants: ${p.applicant_count}</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-sm btn-outline" onclick="viewPlaceApps(${p.id}, '${escapeHtml(p.company_name).replace(/'/g, "\\'")}')">Applicants</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="delPlacement(${p.id})">Delete</button>
+              </div>
+            </div>
+          `)
+          .join('');
+
+        // Users table
+        document.getElementById('admin-users-tbody').innerHTML = overview.users
+          .map((u) => `
+            <tr>
+              <td><strong>${escapeHtml(u.full_name)}</strong></td>
+              <td>${escapeHtml(u.prn_number || '-')}</td>
+              <td>${escapeHtml(u.email)}</td>
+              <td>${escapeHtml(u.branch)} (${escapeHtml(u.academic_year)})</td>
+              <td><span class="badge">${escapeHtml(u.role.toUpperCase())}</span></td>
+              <td>
+                ${
+                  u.is_approved
+                    ? '<span class="badge badge-success">Approved</span>'
+                    : auth.user.role === 'admin'
+                    ? `<button type="button" class="btn btn-sm" onclick="approveUser(${u.id})">Approve Faculty</button>`
+                    : '<span class="badge badge-warning">Pending Admin</span>'
+                }
+              </td>
+            </tr>
+          `)
+          .join('');
+
+        // Inquiries table
+        document.getElementById('admin-inquiries-tbody').innerHTML = overview.messages
+          .map((m) => `
+            <tr>
+              <td><strong>${escapeHtml(m.name)}</strong><br><span style="font-size:12px;color:var(--gray);">${escapeHtml(m.email)}</span></td>
+              <td>${escapeHtml(m.branch || 'GENERAL')}</td>
+              <td><strong>${escapeHtml(m.subject)}</strong><br><span style="font-size:12.5px;">${escapeHtml(m.message)}</span></td>
+              <td><span class="badge ${m.status === 'resolved' ? 'badge-success' : 'badge-warning'}">${escapeHtml(m.status)}</span></td>
+              <td>
+                ${m.status === 'new' ? `<button type="button" class="btn btn-sm" onclick="resolveMsg(${m.id})">Mark Resolved</button>` : 'Done'}
+              </td>
+            </tr>
+          `)
+          .join('');
+      }
+
+      document.getElementById('publish-notice-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearAlert('notice-pub-alert');
+        const fd = new FormData();
+        fd.append('title', document.getElementById('n-title').value.trim());
+        fd.append('summary', document.getElementById('n-summary').value.trim());
+        fd.append('category', document.getElementById('n-category').value);
+        fd.append('branch', document.getElementById('n-branch').value);
+        fd.append('target_year', document.getElementById('n-year').value);
+        fd.append('priority', document.getElementById('n-priority').value);
+        fd.append('content', document.getElementById('n-content').value.trim());
+        fd.append('is_pinned', document.getElementById('n-pinned').checked ? 'true' : 'false');
+        const fileInput = document.getElementById('n-attachment');
+        if (fileInput.files[0]) fd.append('attachment', fileInput.files[0]);
+
+        try {
+          const res = await apiFetch('/api/notices', { method: 'POST', body: fd });
+          showAlert('notice-pub-alert', res.message, 'success');
+          e.target.reset();
+          loadAdminAll();
+        } catch (err) {
+          showAlert('notice-pub-alert', err.message, 'error');
+        }
+      });
+
+      document.getElementById('create-event-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearAlert('event-pub-alert');
+        try {
+          const res = await apiFetch('/api/events', {
+            method: 'POST',
+            body: {
+              title: document.getElementById('ev-title').value.trim(),
+              category: document.getElementById('ev-cat').value,
+              branch: document.getElementById('ev-branch').value,
+              event_date: document.getElementById('ev-date').value,
+              registration_deadline: document.getElementById('ev-deadline').value,
+              event_time: document.getElementById('ev-time').value.trim(),
+              max_seats: Number(document.getElementById('ev-seats').value),
+              venue: document.getElementById('ev-venue').value.trim(),
+              organizer: document.getElementById('ev-org').value.trim(),
+              description: document.getElementById('ev-desc').value.trim(),
+              team_allowed: document.getElementById('ev-team').checked,
+            },
+          });
+          showAlert('event-pub-alert', res.message, 'success');
+          e.target.reset();
+          loadAdminAll();
+        } catch (err) {
+          showAlert('event-pub-alert', err.message, 'error');
+        }
+      });
+
+      document.getElementById('create-exam-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearAlert('exam-pub-alert');
+        try {
+          const res = await apiFetch('/api/exams', {
+            method: 'POST',
+            body: {
+              exam_name: document.getElementById('ex-name').value.trim(),
+              subject_code: document.getElementById('ex-code').value.trim(),
+              semester: document.getElementById('ex-sem').value.trim(),
+              branch: document.getElementById('ex-branch').value,
+              academic_year: document.getElementById('ex-year').value,
+              subject_name: document.getElementById('ex-subject').value.trim(),
+              exam_date: document.getElementById('ex-date').value,
+              exam_time: document.getElementById('ex-time').value.trim(),
+              room_no: document.getElementById('ex-room').value.trim(),
+              instructions: document.getElementById('ex-inst').value.trim(),
+            },
+          });
+          showAlert('exam-pub-alert', res.message, 'success');
+          e.target.reset();
+          loadAdminAll();
+        } catch (err) {
+          showAlert('exam-pub-alert', err.message, 'error');
+        }
+      });
+
+      document.getElementById('create-place-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearAlert('place-pub-alert');
+        try {
+          const res = await apiFetch('/api/placements', {
+            method: 'POST',
+            body: {
+              company_name: document.getElementById('pl-company').value.trim(),
+              role_title: document.getElementById('pl-role').value.trim(),
+              package_lpa: document.getElementById('pl-pkg').value.trim(),
+              min_cgpa: Number(document.getElementById('pl-cgpa').value),
+              drive_date: document.getElementById('pl-date').value,
+              deadline_date: document.getElementById('pl-deadline').value,
+              eligible_branches: document.getElementById('pl-branches').value.trim(),
+              location: document.getElementById('pl-loc').value.trim(),
+              description: document.getElementById('pl-desc').value.trim(),
+            },
+          });
+          showAlert('place-pub-alert', res.message, 'success');
+          e.target.reset();
+          loadAdminAll();
+        } catch (err) {
+          showAlert('place-pub-alert', err.message, 'error');
+        }
+      });
+
+      async function togglePin(id, val) {
+        await apiFetch(`/api/notices/${id}`, { method: 'PUT', body: { is_pinned: val } });
+        showToast(val ? 'Notice pinned!' : 'Notice unpinned.');
+        loadAdminAll();
+      }
+      async function delNotice(id) {
+        await apiFetch(`/api/notices/${id}`, { method: 'DELETE' });
+        showToast('Notice deleted.');
+        loadAdminAll();
+      }
+      async function delEvent(id) {
+        await apiFetch(`/api/events/${id}`, { method: 'DELETE' });
+        showToast('Event deleted.');
+        loadAdminAll();
+      }
+      async function delExam(id) {
+        await apiFetch(`/api/exams/${id}`, { method: 'DELETE' });
+        showToast('Exam removed.');
+        loadAdminAll();
+      }
+      async function delPlacement(id) {
+        await apiFetch(`/api/placements/${id}`, { method: 'DELETE' });
+        showToast('Placement drive deleted.');
+        loadAdminAll();
+      }
+      async function approveUser(id) {
+        await apiFetch(`/api/admin/users/${id}/approve`, { method: 'PATCH' });
+        showToast('Faculty account approved!');
+        loadAdminAll();
+      }
+      function openEditNotice(id) {
+        const n = (window.__adminNotices || []).find((x) => Number(x.id) === Number(id));
+        if (!n) return;
+        document.getElementById('edit-n-id').value = n.id;
+        document.getElementById('edit-n-title').value = n.title;
+        document.getElementById('edit-n-summary').value = n.summary;
+        document.getElementById('edit-n-category').value = n.category;
+        document.getElementById('edit-n-branch').value = n.branch;
+        document.getElementById('edit-n-year').value = n.target_year;
+        document.getElementById('edit-n-priority').value = n.priority;
+        document.getElementById('edit-n-content').value = n.content;
+        document.getElementById('edit-notice-modal').classList.add('open');
+      }
+
+      document.getElementById('edit-notice-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('edit-n-id').value;
+        await apiFetch(`/api/notices/${id}`, {
+          method: 'PUT',
+          body: {
+            title: document.getElementById('edit-n-title').value.trim(),
+            summary: document.getElementById('edit-n-summary').value.trim(),
+            category: document.getElementById('edit-n-category').value,
+            branch: document.getElementById('edit-n-branch').value,
+            target_year: document.getElementById('edit-n-year').value,
+            priority: document.getElementById('edit-n-priority').value,
+            content: document.getElementById('edit-n-content').value.trim(),
+          },
+        });
+        document.getElementById('edit-notice-modal').classList.remove('open');
+        showToast('Notice updated!');
+        loadAdminAll();
+      });
+
+      async function viewEventRegs(id, title) {
+        document.getElementById('roster-title').textContent = `Registrations: ${title}`;
+        const body = document.getElementById('roster-body');
+        body.innerHTML = '<p style="padding:14px;">Loading...</p>';
+        document.getElementById('roster-modal').classList.add('open');
+        const { registrations } = await apiFetch(`/api/events/${id}/registrations`);
+        if (!registrations.length) {
+          body.innerHTML = '<p style="padding:16px;color:var(--gray);">No participants registered yet.</p>';
+          return;
+        }
+        body.innerHTML = `<table><thead><tr><th>Ticket</th><th>Name</th><th>PRN</th><th>Branch / Year</th><th>Team</th><th>Phone</th></tr></thead><tbody>${registrations
+          .map(
+            (r) =>
+              `<tr><td><strong>${escapeHtml(r.ticket_code)}</strong></td><td>${escapeHtml(r.full_name)}</td><td>${escapeHtml(r.prn_number)}</td><td>${escapeHtml(r.branch)} (${escapeHtml(r.academic_year)})</td><td>${escapeHtml(r.team_name || '-')}</td><td>${escapeHtml(r.phone)}</td></tr>`
+          )
+          .join('')}</tbody></table>`;
+      }
+
+      async function viewPlaceApps(id, company) {
+        document.getElementById('roster-title').textContent = `Placement Applicants: ${company}`;
+        const body = document.getElementById('roster-body');
+        body.innerHTML = '<p style="padding:14px;">Loading...</p>';
+        document.getElementById('roster-modal').classList.add('open');
+        const { applications } = await apiFetch(`/api/placements/${id}/applications`);
+        if (!applications.length) {
+          body.innerHTML = '<p style="padding:16px;color:var(--gray);">No applications received yet.</p>';
+          return;
+        }
+        body.innerHTML = `<table><thead><tr><th>Name</th><th>PRN</th><th>Branch</th><th>CGPA</th><th>Skills</th></tr></thead><tbody>${applications
+          .map(
+            (a) =>
+              `<tr><td><strong>${escapeHtml(a.full_name)}</strong></td><td>${escapeHtml(a.prn_number)}</td><td>${escapeHtml(a.branch)}</td><td>${escapeHtml(a.cgpa)}</td><td>${escapeHtml(a.skills || '-')}</td></tr>`
+          )
+          .join('')}</tbody></table>`;
+      }
+
+      async function resolveMsg(id) {
+        await apiFetch(`/api/contact/${id}/resolve`, { method: 'PATCH' });
+        showToast('Inquiry marked as resolved.');
+        loadAdminAll();
+      }
+
+      document.addEventListener('DOMContentLoaded', loadAdminAll);
+    </script>
+</body>
+</html>
