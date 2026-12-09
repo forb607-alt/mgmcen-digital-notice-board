@@ -63,7 +63,7 @@ function clearAlert(elId) {
 }
 
 async function apiFetch(url, options = {}) {
-  const opts = { credentials: 'same-origin', ...options };
+  const opts = { credentials: 'same-origin', cache: 'no-store', ...options };
   if (opts.body && typeof opts.body !== 'string') {
     opts.headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
     opts.body = JSON.stringify(opts.body);

@@ -99,7 +99,7 @@
                 </div>
 
                 <div class="card">
-                    <h3 style="color:var(--dark-purple);margin-bottom:14px;">Published Notices</h3>
+                    <h3 style="color:var(--dark-purple);margin-bottom:14px;">Published Notices (<span id="admin-notice-count">0</span>)</h3>
                     <div id="admin-notices-list" style="display:grid;gap:10px;">Loading...</div>
                 </div>
             </div>
@@ -241,6 +241,7 @@
         }
         const data = await apiFetch('/api/admin/overview');
 
+        document.getElementById('admin-notice-count').textContent = data.notices.length;
         document.getElementById('admin-notices-list').innerHTML = data.notices
           .map((n) => `
             <div style="border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:center;">

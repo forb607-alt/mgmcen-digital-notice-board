@@ -54,6 +54,8 @@
             <button type="button" class="tab-btn" data-cat="General">General</button>
         </div>
 
+        <p id="notices-total-label" style="margin-bottom:14px;color:var(--gray);font-size:14px;font-weight:600;"></p>
+
         <div class="notice-list" id="all-notices-list">
             <div class="empty-state">Loading notices...</div>
         </div>
@@ -105,7 +107,12 @@
         const listEl = document.getElementById('all-notices-list');
         try {
           const url = category === 'ALL' ? '/api/notices' : `/api/notices?category=${encodeURIComponent(category)}`;
-          const { notices } = await apiFetch(url);
+          const { notices, stats } = await apiFetch(url);
+          const totalCount = stats?.counts?.total ?? notices.length;
+          document.getElementById('notices-total-label').textContent =
+            category === 'ALL'
+              ? `Total Notices: ${totalCount}`
+              : `Showing ${notices.length} ${category} notice(s) (Total Notices: ${totalCount})`;
           if (!notices.length) {
             listEl.innerHTML = '<div class="empty-state">No notices found in this category.</div>';
             return;
