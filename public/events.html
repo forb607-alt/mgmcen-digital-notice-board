@@ -3,17 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Events &amp; Registration - MGMCEN</title>
+    <title>Events - Digital Notice Board | MGMCEN</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
     <div class="top-bar">
         <p>MGM College of Engineering, Nanded</p>
-        <div class="top-bar-right">
-            <span id="top-user-status" class="top-badge">Student &amp; Faculty Portal</span>
-            <p>Academic Year 2026-27</p>
-        </div>
+        <p>Academic Year 2026-27</p>
     </div>
 
     <header>
@@ -23,7 +20,7 @@
             </div>
             <div class="college-text">
                 <h1>MGM College of Engineering, Nanded</h1>
-                <p>Campus Events, Hackathons &amp; Online Registration</p>
+                <p>Department of Computer Science and Engineering</p>
             </div>
         </div>
         <div class="header-title">
@@ -38,9 +35,6 @@
                 <li><a href="/">Home</a></li>
                 <li><a href="/notices.html">Notices</a></li>
                 <li><a href="/events.html" class="active">Events</a></li>
-                <li><a href="/departments.html">Departments</a></li>
-                <li><a href="/examinations.html">Examinations</a></li>
-                <li><a href="/placements.html">Placements</a></li>
                 <li><a href="/about.html">About</a></li>
                 <li><a href="/contact.html">Contact</a></li>
             </ul>
@@ -50,45 +44,14 @@
 
     <div class="page-banner">
         <div class="page-banner-inner">
-            <h2>Campus Events &amp; Online Registration</h2>
-            <p>Register for technical competitions, workshops, and cultural festivals and get your instant digital entry pass.</p>
+            <h2>College Events &amp; Registration</h2>
+            <p>View upcoming college events and register online using your PRN number.</p>
         </div>
     </div>
 
     <main class="container">
-        <div class="filter-bar" style="grid-template-columns:2fr 1fr 1fr auto;">
-            <div class="form-group" style="margin:0;">
-                <label for="ev-search">Search Events</label>
-                <input type="text" id="ev-search" placeholder="Search hackathon, workshop, fest...">
-            </div>
-            <div class="form-group" style="margin:0;">
-                <label for="ev-filter-cat">Category</label>
-                <select id="ev-filter-cat">
-                    <option value="ALL">All Categories</option>
-                    <option value="Technical">Technical</option>
-                    <option value="Workshop">Workshop</option>
-                    <option value="Cultural">Cultural</option>
-                    <option value="Seminar">Seminar</option>
-                    <option value="Sports">Sports</option>
-                </select>
-            </div>
-            <div class="form-group" style="margin:0;">
-                <label for="ev-filter-branch">Branch</label>
-                <select id="ev-filter-branch" name="branch">
-                    <option value="ALL">All Branches</option>
-                    <option value="CSE">CSE</option>
-                    <option value="CS_AIML">CS &amp; AIML</option>
-                    <option value="IT">IT</option>
-                    <option value="ENTC">ENTC</option>
-                    <option value="MECH">Mechanical</option>
-                    <option value="CIVIL">Civil</option>
-                </select>
-            </div>
-            <button type="button" class="btn" id="ev-filter-btn">Filter</button>
-        </div>
-
         <div class="grid-2" id="events-grid">
-            <div class="empty-state">Loading campus events...</div>
+            <div class="empty-state">Loading events...</div>
         </div>
     </main>
 
@@ -105,20 +68,20 @@
                 <input type="hidden" id="reg-event-id">
                 <div class="form-grid">
                     <div class="form-group">
-                        <label for="reg-name">Student Full Name *</label>
-                        <input type="text" id="reg-name" required placeholder="e.g. Aarav Kulkarni">
+                        <label for="reg-name">Student Name *</label>
+                        <input type="text" id="reg-name" required placeholder="Full name">
                     </div>
                     <div class="form-group">
                         <label for="reg-prn">PRN / Roll Number *</label>
                         <input type="text" id="reg-prn" required placeholder="e.g. 2025BCS042">
                     </div>
                     <div class="form-group">
-                        <label for="reg-email">College / Personal Email *</label>
+                        <label for="reg-email">Email *</label>
                         <input type="email" id="reg-email" required placeholder="student@mgmcen.ac.in">
                     </div>
                     <div class="form-group">
-                        <label for="reg-phone">Mobile Number (10 digits) *</label>
-                        <input type="tel" id="reg-phone" required pattern="[0-9]{10}" placeholder="9876543210">
+                        <label for="reg-phone">Mobile Number *</label>
+                        <input type="tel" id="reg-phone" required pattern="[0-9]{10}" placeholder="10 digit number">
                     </div>
                     <div class="form-group">
                         <label for="reg-branch">Select Branch *</label>
@@ -127,7 +90,7 @@
                             <option value="CSE">Computer Science &amp; Engineering (CSE)</option>
                             <option value="CS_AIML">Computer Science &amp; AIML</option>
                             <option value="IT">Information Technology (IT)</option>
-                            <option value="ENTC">Electronics &amp; Telecommunication (ENTC)</option>
+                            <option value="ENTC">Electronics &amp; Telecom (ENTC)</option>
                             <option value="MECH">Mechanical Engineering</option>
                             <option value="CIVIL">Civil Engineering</option>
                         </select>
@@ -142,54 +105,35 @@
                             <option value="FINAL">Final Year (B.Tech)</option>
                         </select>
                     </div>
-                    <div class="form-group" id="team-name-group">
-                        <label for="reg-team">Team Name (if team event)</label>
-                        <input type="text" id="reg-team" placeholder="Optional team name">
-                    </div>
-                    <div class="form-group">
-                        <label for="reg-remarks">Remarks / Track Interest</label>
-                        <input type="text" id="reg-remarks" placeholder="e.g. Web Dev / Solo">
-                    </div>
                 </div>
-                <button type="submit" class="btn" style="width:100%;margin-top:8px;">Confirm Registration &amp; Generate Pass</button>
+                <button type="submit" class="btn" style="width:100%;margin-top:8px;">Confirm Registration</button>
             </form>
 
             <div id="ticket-result" style="display:none;">
                 <div class="ticket-pass">
-                    <p style="font-size:11px;font-weight:bold;letter-spacing:2px;color:var(--purple);">MGMCEN DIGITAL EVENT PASS</p>
+                    <p style="font-size:11px;font-weight:bold;letter-spacing:2px;color:var(--purple);">EVENT REGISTRATION PASS</p>
                     <h3 id="pass-event-title" style="color:var(--dark-purple);margin:6px 0;"></h3>
-                    <p><strong>Ticket Code:</strong> <span id="pass-code" style="color:var(--purple);font-weight:bold;"></span></p>
-                    <p><strong>Participant:</strong> <span id="pass-student"></span> (<span id="pass-prn"></span>)</p>
+                    <p><strong>Pass ID:</strong> <span id="pass-code" style="color:var(--purple);font-weight:bold;"></span></p>
+                    <p><strong>Student:</strong> <span id="pass-student"></span> (<span id="pass-prn"></span>)</p>
                     <p><strong>Branch &amp; Year:</strong> <span id="pass-branch"></span></p>
                     <p><strong>Date &amp; Venue:</strong> <span id="pass-venue"></span></p>
-                    <div class="buttons" style="margin-top:14px;">
-                        <button type="button" class="btn btn-sm" onclick="window.print()">Print Pass</button>
-                        <button type="button" class="btn btn-sm btn-outline" id="close-pass-btn">Done</button>
-                    </div>
                 </div>
             </div>
         </div>
     </div>
 
     <footer>
-        <div class="footer-content">
+        <div class="footer-content" style="grid-template-columns: 2fr 1fr 1.5fr;">
             <div>
                 <h3>Digital Notice Board</h3>
-                <p>MGM College of Engineering, Nanded official campus events &amp; registration portal.</p>
+                <p>MGM College of Engineering, Nanded Events Portal.</p>
             </div>
             <div>
                 <h3>Quick Links</h3>
                 <a href="/">Home</a>
                 <a href="/notices.html">Notices</a>
                 <a href="/events.html">Events</a>
-                <a href="/examinations.html">Examinations</a>
-            </div>
-            <div>
-                <h3>Portals</h3>
-                <a href="/placements.html">Placements</a>
-                <a href="/departments.html">Departments</a>
-                <a href="/register.html">Register</a>
-                <a href="/login.html">Login</a>
+                <a href="/about.html">About</a>
             </div>
             <div>
                 <h3>Contact</h3>
@@ -207,70 +151,47 @@
     <script>
       let loadedEvents = [];
 
-      function renderFilteredEvents() {
-        const grid = document.getElementById('events-grid');
-        const q = document.getElementById('ev-search').value.trim().toLowerCase();
-        const cat = document.getElementById('ev-filter-cat').value;
-        const br = document.getElementById('ev-filter-branch').value;
-        const filtered = loadedEvents.filter((ev) => {
-          const matchQ = !q || ev.title.toLowerCase().includes(q) || ev.description.toLowerCase().includes(q) || ev.venue.toLowerCase().includes(q);
-          const matchCat = cat === 'ALL' || ev.category === cat;
-          const matchBr = br === 'ALL' || ev.branch === br || ev.branch === 'ALL';
-          return matchQ && matchCat && matchBr;
-        });
-
-        if (!filtered.length) {
-          grid.innerHTML = '<div class="empty-state">No events match your filter criteria.</div>';
-          return;
-        }
-        grid.innerHTML = filtered
-          .map((ev) => {
-            const dp = splitDateParts(ev.event_date);
-            const seatsLeft = Math.max(0, ev.max_seats - ev.registered_count);
-            const isFull = seatsLeft === 0 || ev.status !== 'open';
-            return `
-              <div class="card">
-                <div class="badge-row" style="margin-bottom:10px;">
-                  <span class="badge">${escapeHtml(ev.category)}</span>
-                  <span class="badge">${escapeHtml(formatBranch(ev.branch))}</span>
-                  ${ev.team_allowed ? '<span class="badge badge-warning">Team / Solo</span>' : '<span class="badge">Solo</span>'}
-                  <span class="badge ${isFull ? 'badge-urgent' : 'badge-success'}" style="margin-left:auto;">
-                    ${isFull ? 'Closed / Full' : `${seatsLeft} Seats Left`}
-                  </span>
-                </div>
-                <h3 style="color:var(--dark-purple);font-size:20px;margin-bottom:8px;">${escapeHtml(ev.title)}</h3>
-                <p style="color:var(--gray);font-size:14px;margin-bottom:14px;">${escapeHtml(ev.description)}</p>
-                <div style="font-size:13px;color:var(--text);display:grid;gap:5px;margin-bottom:16px;background:var(--soft-white);padding:12px;border-radius:8px;">
-                  <div><strong>Date:</strong> ${dp.full} (${escapeHtml(ev.event_time)})</div>
-                  <div><strong>Venue:</strong> ${escapeHtml(ev.venue)}</div>
-                  <div><strong>Organizer:</strong> ${escapeHtml(ev.organizer)}</div>
-                  <div><strong>Registered:</strong> ${ev.registered_count} / ${ev.max_seats} (Deadline: ${splitDateParts(ev.registration_deadline).full})</div>
-                </div>
-                <button type="button" class="btn" ${isFull ? 'disabled style="opacity:0.6;cursor:not-allowed;"' : ''}
-                        onclick="openEventReg(${ev.id})">
-                  ${isFull ? 'Registration Closed' : 'Register for Event →'}
-                </button>
-              </div>
-            `;
-          })
-          .join('');
-      }
-
       async function loadEvents() {
         const grid = document.getElementById('events-grid');
         try {
           const { events } = await apiFetch('/api/events');
           loadedEvents = events;
-          renderFilteredEvents();
-        } catch (err) {
-          grid.innerHTML = `<div class="empty-state">Failed to load events: ${escapeHtml(err.message)}</div>`;
+          if (!events.length) {
+            grid.innerHTML = '<div class="empty-state">No events scheduled yet.</div>';
+            return;
+          }
+          grid.innerHTML = events
+            .map((ev) => {
+              const dp = splitDateParts(ev.event_date);
+              const seatsLeft = Math.max(0, ev.max_seats - ev.registered_count);
+              const isFull = seatsLeft === 0;
+              return `
+                <div class="card">
+                  <div class="badge-row" style="margin-bottom:10px;">
+                    <span class="badge">${dp.full}</span>
+                    <span class="badge ${isFull ? 'badge-urgent' : 'badge-success'}" style="margin-left:auto;">
+                      ${isFull ? 'Full' : `${seatsLeft} Seats Left`}
+                    </span>
+                  </div>
+                  <h3 style="color:var(--dark-purple);font-size:19px;margin-bottom:8px;">${escapeHtml(ev.title)}</h3>
+                  <p style="color:var(--gray);font-size:14px;margin-bottom:14px;">${escapeHtml(ev.description)}</p>
+                  <div style="font-size:13px;background:var(--soft-white);padding:10px 12px;border-radius:8px;margin-bottom:14px;display:grid;gap:4px;">
+                    <div><strong>Time:</strong> ${escapeHtml(ev.event_time)}</div>
+                    <div><strong>Venue:</strong> ${escapeHtml(ev.venue)}</div>
+                    <div><strong>Organizer:</strong> ${escapeHtml(ev.organizer)}</div>
+                    <div><strong>Registered:</strong> ${ev.registered_count} / ${ev.max_seats}</div>
+                  </div>
+                  <button type="button" class="btn" ${isFull ? 'disabled' : ''} onclick="openEventReg(${ev.id})">
+                    ${isFull ? 'Seats Full' : 'Register Now →'}
+                  </button>
+                </div>
+              `;
+            })
+            .join('');
+        } catch {
+          grid.innerHTML = '<div class="empty-state">Could not load events.</div>';
         }
       }
-
-      document.getElementById('ev-filter-btn').addEventListener('click', renderFilteredEvents);
-      document.getElementById('ev-search').addEventListener('input', renderFilteredEvents);
-      document.getElementById('ev-filter-cat').addEventListener('change', renderFilteredEvents);
-      document.getElementById('ev-filter-branch').addEventListener('change', renderFilteredEvents);
 
       function openEventReg(eventId) {
         const ev = loadedEvents.find((e) => Number(e.id) === Number(eventId));
@@ -280,8 +201,7 @@
         document.getElementById('ticket-result').style.display = 'none';
         document.getElementById('reg-event-id').value = ev.id;
         document.getElementById('reg-event-title').textContent = `Register: ${ev.title}`;
-        document.getElementById('reg-event-meta').textContent = `${splitDateParts(ev.event_date).full} • ${ev.event_time} • ${ev.venue}`;
-        document.getElementById('team-name-group').style.display = ev.team_allowed ? 'flex' : 'none';
+        document.getElementById('reg-event-meta').textContent = `${splitDateParts(ev.event_date).full} • ${ev.venue}`;
 
         if (window.currentUser) {
           document.getElementById('reg-name').value = window.currentUser.full_name || '';
@@ -303,19 +223,16 @@
         clearAlert('event-reg-alert');
         const eventId = document.getElementById('reg-event-id').value;
         try {
-          const payload = {
-            full_name: document.getElementById('reg-name').value.trim(),
-            prn_number: document.getElementById('reg-prn').value.trim(),
-            email: document.getElementById('reg-email').value.trim(),
-            phone: document.getElementById('reg-phone').value.trim(),
-            branch: document.getElementById('reg-branch').value,
-            academic_year: document.getElementById('reg-year').value,
-            team_name: document.getElementById('reg-team').value.trim(),
-            remarks: document.getElementById('reg-remarks').value.trim(),
-          };
           const { registration } = await apiFetch(`/api/events/${eventId}/register`, {
             method: 'POST',
-            body: payload,
+            body: {
+              full_name: document.getElementById('reg-name').value.trim(),
+              prn_number: document.getElementById('reg-prn').value.trim(),
+              email: document.getElementById('reg-email').value.trim(),
+              phone: document.getElementById('reg-phone').value.trim(),
+              branch: document.getElementById('reg-branch').value,
+              academic_year: document.getElementById('reg-year').value,
+            },
           });
           document.getElementById('event-reg-form').style.display = 'none';
           document.getElementById('ticket-result').style.display = 'block';
@@ -325,21 +242,15 @@
           document.getElementById('pass-prn').textContent = registration.prn_number;
           document.getElementById('pass-branch').textContent = `${formatBranch(registration.branch)} - ${registration.academic_year}`;
           document.getElementById('pass-venue').textContent = `${splitDateParts(registration.event_date).full} | ${registration.venue}`;
-          showToast('Event registration confirmed!');
+          showToast('Registered successfully!');
           loadEvents();
         } catch (err) {
           showAlert('event-reg-alert', err.message, 'error');
         }
       });
 
-      function closeEventModal() {
+      document.getElementById('close-event-modal').addEventListener('click', () => {
         document.getElementById('event-reg-modal').classList.remove('open');
-      }
-
-      document.getElementById('close-event-modal').addEventListener('click', closeEventModal);
-      document.getElementById('close-pass-btn').addEventListener('click', closeEventModal);
-      document.getElementById('event-reg-modal').addEventListener('click', (e) => {
-        if (e.target.id === 'event-reg-modal') closeEventModal();
       });
 
       document.addEventListener('DOMContentLoaded', loadEvents);

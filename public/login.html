@@ -10,10 +10,7 @@
 
     <div class="top-bar">
         <p>MGM College of Engineering, Nanded</p>
-        <div class="top-bar-right">
-            <span id="top-user-status" class="top-badge">Student &amp; Faculty Portal</span>
-            <p>Academic Year 2026-27</p>
-        </div>
+        <p>Academic Year 2026-27</p>
     </div>
 
     <header>
@@ -23,7 +20,7 @@
             </div>
             <div class="college-text">
                 <h1>MGM College of Engineering, Nanded</h1>
-                <p>Student, Faculty &amp; Admin Portal Login</p>
+                <p>Department of Computer Science and Engineering</p>
             </div>
         </div>
         <div class="header-title">
@@ -38,9 +35,6 @@
                 <li><a href="/">Home</a></li>
                 <li><a href="/notices.html">Notices</a></li>
                 <li><a href="/events.html">Events</a></li>
-                <li><a href="/departments.html">Departments</a></li>
-                <li><a href="/examinations.html">Examinations</a></li>
-                <li><a href="/placements.html">Placements</a></li>
                 <li><a href="/about.html">About</a></li>
                 <li><a href="/contact.html">Contact</a></li>
             </ul>
@@ -50,31 +44,31 @@
 
     <main class="auth-wrapper">
         <div class="auth-card">
-            <h2>Portal Sign In</h2>
-            <p class="auth-subtitle">Sign in using your college Email or PRN / Roll Number.</p>
+            <h2>Login</h2>
+            <p class="auth-subtitle">Sign in using your Email or PRN Number.</p>
 
             <div id="login-alert" class="alert"></div>
 
             <form id="login-form">
                 <div class="form-group">
                     <label for="identifier">Email or PRN Number *</label>
-                    <input type="text" id="identifier" required placeholder="e.g. student@mgmcen.ac.in or 2025BCS042">
+                    <input type="text" id="identifier" required placeholder="Enter email or PRN">
                 </div>
                 <div class="form-group">
                     <label for="password">Password *</label>
-                    <input type="password" id="password" required placeholder="Enter your password">
+                    <input type="password" id="password" required placeholder="Enter password">
                 </div>
-                <button type="submit" class="btn" style="width:100%;">Sign In →</button>
+                <button type="submit" class="btn" style="width:100%;">Sign In</button>
             </form>
 
             <p style="text-align:center;margin-top:18px;font-size:14px;color:var(--gray);">
-                New student or faculty? <a href="/register.html" style="color:var(--purple);font-weight:700;">Register now</a>
+                New student? <a href="/register.html" style="color:var(--purple);font-weight:700;">Register here</a>
             </p>
         </div>
     </main>
 
     <footer>
-        <div class="footer-content">
+        <div class="footer-content" style="grid-template-columns: 2fr 1fr 1.5fr;">
             <div>
                 <h3>Digital Notice Board</h3>
                 <p>MGM College of Engineering, Nanded Portal.</p>
@@ -84,14 +78,7 @@
                 <a href="/">Home</a>
                 <a href="/notices.html">Notices</a>
                 <a href="/events.html">Events</a>
-                <a href="/examinations.html">Examinations</a>
-            </div>
-            <div>
-                <h3>Portals</h3>
-                <a href="/placements.html">Placements</a>
-                <a href="/departments.html">Departments</a>
-                <a href="/register.html">Register</a>
-                <a href="/login.html">Login</a>
+                <a href="/about.html">About</a>
             </div>
             <div>
                 <h3>Contact</h3>
@@ -107,33 +94,24 @@
 
     <script src="/js/common.js"></script>
     <script>
-      async function performLogin(identifier, password) {
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
         clearAlert('login-alert');
         try {
           const res = await apiFetch('/api/auth/login', {
             method: 'POST',
-            body: { identifier, password },
+            body: {
+              identifier: document.getElementById('identifier').value.trim(),
+              password: document.getElementById('password').value,
+            },
           });
           showAlert('login-alert', res.message, 'success');
-          showToast(res.message);
           setTimeout(() => {
-            if (['admin', 'faculty'].includes(res.user.role) && res.user.is_approved) {
-              window.location.href = '/admin.html';
-            } else {
-              window.location.href = '/profile.html';
-            }
-          }, 800);
+            window.location.href = res.user.role === 'admin' ? '/admin.html' : '/profile.html';
+          }, 700);
         } catch (err) {
           showAlert('login-alert', err.message, 'error');
         }
-      }
-
-      document.getElementById('login-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        performLogin(
-          document.getElementById('identifier').value.trim(),
-          document.getElementById('password').value
-        );
       });
     </script>
 </body>

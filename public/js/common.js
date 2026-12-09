@@ -9,15 +9,6 @@ const BRANCH_LABELS = {
   ADMIN: 'Administration',
 };
 
-const YEAR_LABELS = {
-  ALL: 'All Years',
-  FY: 'First Year (FY)',
-  SY: 'Second Year (SY)',
-  TY: 'Third Year (TY)',
-  FINAL: 'Final Year (B.Tech)',
-  FACULTY: 'Faculty / Staff',
-};
-
 function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -29,10 +20,6 @@ function escapeHtml(str) {
 
 function formatBranch(code) {
   return BRANCH_LABELS[code] || code || 'General';
-}
-
-function formatYear(code) {
-  return YEAR_LABELS[code] || code || '';
 }
 
 function splitDateParts(dateStr) {
@@ -58,9 +45,7 @@ function showToast(msg) {
   toast.textContent = msg;
   toast.classList.add('show');
   clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => {
-    toast.classList.remove('show');
-  }, 3200);
+  window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
 }
 
 function showAlert(elId, message, type = 'error') {
@@ -79,7 +64,7 @@ function clearAlert(elId) {
 
 async function apiFetch(url, options = {}) {
   const opts = { credentials: 'same-origin', ...options };
-  if (opts.body && !(opts.body instanceof FormData) && typeof opts.body !== 'string') {
+  if (opts.body && typeof opts.body !== 'string') {
     opts.headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
     opts.body = JSON.stringify(opts.body);
   }
@@ -95,17 +80,16 @@ window.currentUser = null;
 
 async function initAuthNav() {
   const navAuth = document.getElementById('nav-auth-controls');
-  const topStatus = document.getElementById('top-user-status');
   try {
     const data = await apiFetch('/api/auth/me');
     window.currentUser = data.authenticated ? data.user : null;
 
     if (navAuth) {
       if (window.currentUser) {
-        const isStaff = ['admin', 'faculty'].includes(window.currentUser.role) && window.currentUser.is_approved;
+        const isAdmin = window.currentUser.role === 'admin';
         navAuth.innerHTML = `
-          ${isStaff ? '<a href="/admin.html" class="nav-btn">Dashboard</a>' : ''}
-          <a href="/profile.html" class="nav-btn nav-btn-primary">${escapeHtml(window.currentUser.full_name.split(' ')[0])} (${escapeHtml(window.currentUser.role.toUpperCase())})</a>
+          ${isAdmin ? '<a href="/admin.html" class="nav-btn">Admin Panel</a>' : ''}
+          <a href="/profile.html" class="nav-btn nav-btn-primary">${escapeHtml(window.currentUser.full_name.split(' ')[0])}</a>
           <button type="button" class="nav-btn" id="logout-btn">Logout</button>
         `;
         document.getElementById('logout-btn')?.addEventListener('click', async () => {
@@ -119,48 +103,12 @@ async function initAuthNav() {
         `;
       }
     }
-
-    if (topStatus) {
-      topStatus.textContent = window.currentUser
-        ? `Signed in: ${window.currentUser.full_name} (${formatBranch(window.currentUser.branch)})`
-        : 'Student & Faculty Portal';
-    }
     return data;
   } catch {
     return { authenticated: false, user: null };
   }
 }
 
-async function initTicker() {
-  const ticker = document.getElementById('urgent-ticker-text');
-  if (!ticker) return;
-  try {
-    const { notices } = await apiFetch('/api/notices?priority=urgent&limit=3');
-    if (notices && notices.length) {
-      ticker.innerHTML = notices
-        .map((n) => `<a href="/notices.html?id=${n.id}" style="color:inherit;margin-right:28px;">• [${escapeHtml(n.category)}] ${escapeHtml(n.title)} (${escapeHtml(n.notice_date)})</a>`)
-        .join('');
-    } else {
-      ticker.textContent = 'Welcome to MGMCEN Digital Notice Board — Academic Year 2026-27.';
-    }
-  } catch {
-    ticker.textContent = 'MGMCEN Digital Notice Board — Academic Year 2026-27.';
-  }
-}
-
-function getBranchOptionsHtml(includeAll = false) {
-  return `
-    ${includeAll ? '<option value="ALL">All Branches</option>' : '<option value="">-- Select Branch --</option>'}
-    <option value="CSE">Computer Science & Engineering (CSE)</option>
-    <option value="CS_AIML">Computer Science & AIML (CS & AIML)</option>
-    <option value="IT">Information Technology (IT)</option>
-    <option value="ENTC">Electronics & Telecommunication (ENTC)</option>
-    <option value="MECH">Mechanical Engineering</option>
-    <option value="CIVIL">Civil Engineering</option>
-  `;
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   initAuthNav();
-  initTicker();
 });

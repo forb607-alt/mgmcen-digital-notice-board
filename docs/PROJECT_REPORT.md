@@ -1,4 +1,4 @@
-# WAD Mini-Project Report — Digital Notice Board & Campus Portal (MGMCEN)
+# WAD Mini-Project Report — Digital Notice Board (MGMCEN)
 
 **Institution:** MGM's College of Engineering, Nanded  
 **Department:** Department of Computer Science and Engineering  
@@ -8,68 +8,39 @@
 ---
 
 ## 1. Abstract
-The **MGMCEN Digital Notice Board** is a full-stack web application designed to replace manual notice boards with a centralized, searchable, role-based campus portal. Students and faculty can view department-filtered circulars, download attachments, register online for campus events with instant digital passes, track examination timetables, apply to placement drives, and submit inquiries. Faculty and administrators manage all content through a protected control center backed by a MySQL 8.0 relational database.
+The **MGMCEN Digital Notice Board** is a web application built to display college notices, manage student registrations, and handle online event registrations. Students can browse notices by category, create an account with their PRN and branch, and register for college events. Admins can publish or delete notices and manage events from an Admin Panel connected to a MySQL database.
 
 ---
 
-## 2. Problem Statement & Objectives
-- **Problem:** Physical notice boards are restricted by location, lack branch/year filtering, and provide no mechanism for online event registration or placement tracking.
-- **Objectives:**
-  1. Provide real-time access to academic, exam, event, and placement notices from any device.
-  2. Support student & faculty registration with branch (`CSE`, `CS_AIML`, `IT`, `ENTC`, `MECH`, `CIVIL`) and academic year (`FY`, `SY`, `TY`, `FINAL`) targeting.
-  3. Enable online event registration with duplicate PRN prevention, seat limits, and digital pass generation.
-  4. Build a secure REST API backend with MySQL 8.0 persistence and role-based access control.
-
----
-
-## 3. System Architecture & ER Diagram
+## 2. Database Schema (5 Tables)
 
 ```mermaid
 erDiagram
-    USERS ||--o{ NOTICES : publishes
-    USERS ||--o{ BOOKMARKS : saves
-    NOTICES ||--o{ BOOKMARKS : bookmarked_in
-    USERS ||--o{ EVENTS : organizes
-    EVENTS ||--o{ EVENT_REGISTRATIONS : receives
     USERS ||--o{ EVENT_REGISTRATIONS : submits
-    PLACEMENTS ||--o{ PLACEMENT_APPLICATIONS : receives
-    USERS ||--o{ PLACEMENT_APPLICATIONS : applies
+    EVENTS ||--o{ EVENT_REGISTRATIONS : receives
 ```
 
----
-
-## 4. Technology Stack
-| Layer | Technology |
-|-------|------------|
-| Frontend | HTML5, CSS3 (Grid, Flexbox, CSS Variables), Vanilla JS (`fetch` API) |
-| Backend | Node.js, Express.js |
-| Database | MySQL 8.0 (`mysql2/promise`) + automatic JSON fallback (`data/store.json`) |
-| Security | `crypto.scryptSync` salted password hashing, HMAC-SHA256 `HttpOnly` cookies, parameterized SQL queries |
-| File Uploads | `multer` (`uploads/` directory) |
+1. **`users`**: Stores registered students and admin (`id`, `full_name`, `email`, `prn_number`, `phone`, `branch`, `academic_year`, `role`, `password_hash`).
+2. **`notices`**: Stores college notices (`id`, `title`, `summary`, `content`, `category`, `branch`, `notice_date`, `posted_by_name`).
+3. **`events`**: Stores campus events (`id`, `title`, `description`, `event_date`, `event_time`, `venue`, `organizer`, `max_seats`).
+4. **`event_registrations`**: Stores student event registrations (`id`, `ticket_code`, `event_id`, `user_id`, `full_name`, `prn_number`, `email`, `phone`, `branch`, `academic_year`).
+5. **`contact_messages`**: Stores inquiries submitted on the Contact page (`id`, `name`, `email`, `subject`, `message`).
 
 ---
 
-## 5. Key REST API Endpoints
-- `POST /api/auth/register` — Student / Faculty registration
-- `POST /api/auth/login` — Login using Email or PRN
-- `GET /api/auth/me` — Session profile, bookmarks, event passes & placement applications
-- `PUT /api/auth/profile` & `PUT /api/auth/password` — Update profile & change password
-- `GET /api/notices` — Search & filter notices by category, branch, year, priority
-- `POST /api/notices`, `PUT /api/notices/:id`, `DELETE /api/notices/:id` — Staff notice CRUD
-- `POST /api/notices/:id/bookmark` — Toggle student bookmark
-- `GET /api/events`, `POST /api/events/:id/register`, `GET /api/events/:id/registrations?format=csv` — Event registration & CSV export
-- `GET /api/exams`, `POST /api/exams`, `DELETE /api/exams/:id` — Exam timetables
-- `GET /api/placements`, `POST /api/placements/:id/apply`, `GET /api/placements/:id/applications` — Placement drives
-- `POST /api/contact`, `GET /api/contact`, `PATCH /api/contact/:id/resolve` — Student inquiries
+## 3. Technology Stack
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript (`fetch` API)
+- **Backend:** Node.js, Express.js (`cookie-parser`, `dotenv`)
+- **Database:** MySQL 8.4 (`mysql2/promise`) with local JSON fallback (`data/store.json`)
 
 ---
 
-## 6. Viva Questions & Answers (Quick Prep)
-1. **Why use `crypto.scryptSync` with a salt instead of storing plain passwords?**  
-   Salted `scrypt` ensures identical passwords produce different hashes and protects against rainbow-table and brute-force attacks.
-2. **How do you prevent SQL Injection?**  
-   All MySQL queries use parameterized placeholders (`?`) via `mysql2`, separating SQL commands from user data.
-3. **How does Event Registration prevent duplicate entries?**  
-   At both the database level (`UNIQUE KEY uq_event_prn (event_id, prn_number)`) and application logic, registering the same PRN twice for an event returns HTTP `409 Conflict`.
-4. **Why are cookies marked `HttpOnly`?**  
-   `HttpOnly` cookies cannot be read by client-side JavaScript (`document.cookie`), protecting session tokens from XSS attacks.
+## 4. Key API Endpoints
+- `POST /api/auth/register` — Register a new student
+- `POST /api/auth/login` — Login with Email or PRN
+- `GET /api/auth/me` — Get logged-in user and registered events
+- `GET /api/notices`, `GET /api/notices/:id`, `POST /api/notices`, `DELETE /api/notices/:id` — Notice CRUD
+- `GET /api/events`, `POST /api/events`, `DELETE /api/events/:id` — Event CRUD
+- `POST /api/events/:id/register`, `GET /api/events/:id/registrations` — Event registration & participant list
+- `POST /api/contact` — Submit contact message
+- `GET /api/admin/overview` — Admin dashboard data

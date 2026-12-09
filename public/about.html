@@ -10,10 +10,7 @@
 
     <div class="top-bar">
         <p>MGM College of Engineering, Nanded</p>
-        <div class="top-bar-right">
-            <span id="top-user-status" class="top-badge">Student &amp; Faculty Portal</span>
-            <p>Academic Year 2026-27</p>
-        </div>
+        <p>Academic Year 2026-27</p>
     </div>
 
     <header>
@@ -23,7 +20,7 @@
             </div>
             <div class="college-text">
                 <h1>MGM College of Engineering, Nanded</h1>
-                <p>About the Digital Notice Board Platform</p>
+                <p>Department of Computer Science and Engineering</p>
             </div>
         </div>
         <div class="header-title">
@@ -38,9 +35,6 @@
                 <li><a href="/">Home</a></li>
                 <li><a href="/notices.html">Notices</a></li>
                 <li><a href="/events.html">Events</a></li>
-                <li><a href="/departments.html">Departments</a></li>
-                <li><a href="/examinations.html">Examinations</a></li>
-                <li><a href="/placements.html">Placements</a></li>
                 <li><a href="/about.html" class="active">About</a></li>
                 <li><a href="/contact.html">Contact</a></li>
             </ul>
@@ -50,41 +44,39 @@
 
     <div class="page-banner">
         <div class="page-banner-inner">
-            <h2>About MGMCEN Digital Notice Board</h2>
-            <p>Web Application Development (WAD) B.Tech 2nd Year Full-Stack Project</p>
+            <h2>About Digital Notice Board</h2>
+            <p>B.Tech 2nd Year Web Application Development (WAD) Mini-Project</p>
         </div>
     </div>
 
     <main class="container">
         <div class="grid-2">
             <div class="card">
-                <h3 style="color:var(--dark-purple);margin-bottom:10px;">Project Objective</h3>
+                <h3 style="color:var(--dark-purple);margin-bottom:10px;">About the Project</h3>
                 <p style="color:var(--gray);font-size:14px;margin-bottom:12px;">
-                    Traditional paper notice boards are slow to update and easy for students to miss.
-                    The <strong>MGMCEN Digital Notice Board</strong> centralizes academic circulars, examination schedules,
-                    event registrations, and placement drives into one fast, mobile-responsive web application.
+                    The <strong>MGMCEN Digital Notice Board</strong> is a simple web portal created for students
+                    of MGM College of Engineering, Nanded to view academic notices, examination updates,
+                    events, and general college announcements online.
                 </p>
                 <p style="color:var(--gray);font-size:14px;">
-                    Students can filter circulars by engineering branch and year, register for technical events with
-                    instant ticket passes, bookmark important circulars, and apply to campus placement drives.
+                    Students can register with their PRN and branch, log into their profile, and register online
+                    for college events. Admins can publish or delete notices and manage events.
                 </p>
             </div>
 
             <div class="card">
-                <h3 style="color:var(--dark-purple);margin-bottom:10px;">Technology Stack Used</h3>
+                <h3 style="color:var(--dark-purple);margin-bottom:10px;">Technologies Used</h3>
                 <ul style="padding-left:18px;color:var(--text);font-size:14px;display:grid;gap:6px;">
-                    <li><strong>Frontend:</strong> Semantic HTML5, Responsive CSS3 (Custom Properties &amp; Grid), Vanilla JavaScript (Fetch API)</li>
-                    <li><strong>Backend Server:</strong> Node.js + Express.js REST API</li>
-                    <li><strong>Database:</strong> MySQL 8.0 Relational Schema (9 normalized tables) + automatic JSON fallback</li>
-                    <li><strong>Authentication:</strong> Salted <code>scrypt</code> password hashing &amp; HMAC-SHA256 HttpOnly cookie sessions</li>
-                    <li><strong>Features:</strong> Role-based access (Student / Faculty / Admin), File uploads, CSV registration export</li>
+                    <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript</li>
+                    <li><strong>Backend Server:</strong> Node.js and Express.js</li>
+                    <li><strong>Database:</strong> MySQL 8.4 (5 tables: users, notices, events, event_registrations, contact_messages)</li>
                 </ul>
             </div>
         </div>
     </main>
 
     <footer>
-        <div class="footer-content">
+        <div class="footer-content" style="grid-template-columns: 2fr 1fr 1.5fr;">
             <div>
                 <h3>Digital Notice Board</h3>
                 <p>MGM College of Engineering, Nanded WAD Mini-Project.</p>
@@ -94,14 +86,7 @@
                 <a href="/">Home</a>
                 <a href="/notices.html">Notices</a>
                 <a href="/events.html">Events</a>
-                <a href="/examinations.html">Examinations</a>
-            </div>
-            <div>
-                <h3>Portals</h3>
-                <a href="/placements.html">Placements</a>
-                <a href="/departments.html">Departments</a>
-                <a href="/register.html">Register</a>
-                <a href="/login.html">Login</a>
+                <a href="/about.html">About</a>
             </div>
             <div>
                 <h3>Contact</h3>

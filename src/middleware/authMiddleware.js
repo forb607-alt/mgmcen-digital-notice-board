@@ -19,7 +19,7 @@ async function attachUser(req, res, next) {
     const user = await db.findUserById(decoded.id);
     req.user = user ? sanitizeUser(user) : null;
     return next();
-  } catch (err) {
+  } catch {
     req.user = null;
     return next();
   }
@@ -32,32 +32,14 @@ function requireAuth(req, res, next) {
   return next();
 }
 
-function requireStaff(req, res, next) {
-  if (!req.user) {
-    return res.status(401).json({ error: 'Authentication required.' });
-  }
-  if (!['admin', 'faculty'].includes(req.user.role)) {
-    return res.status(403).json({ error: 'Access restricted to Faculty and Admin accounts.' });
-  }
-  if (!req.user.is_approved) {
-    return res.status(403).json({ error: 'Your faculty account is pending admin approval.' });
-  }
-  return next();
-}
-
 function requireAdmin(req, res, next) {
   if (!req.user) {
     return res.status(401).json({ error: 'Authentication required.' });
   }
   if (req.user.role !== 'admin') {
-    return res.status(403).json({ error: 'Administrator privileges required.' });
+    return res.status(403).json({ error: 'Admin access required.' });
   }
   return next();
 }
 
-module.exports = {
-  attachUser,
-  requireAuth,
-  requireStaff,
-  requireAdmin,
-};
+module.exports = { attachUser, requireAuth, requireAdmin };
